@@ -1,0 +1,12 @@
+{
+ "pages": [
+  {
+   "page": 67,
+   "md": "[[FIG:123,72,879,345|策略表现（T = 60）]]\n\n图 27：一种市场择时策略\n\n2. 风险管理：时间序列模型可以用来预测波动率（例如，GARCH 模型），这对风险管理和衍生品定价至关重要。\n3. 事件研究：通过对特定事件发生前后的时间序列建模，时间序列分析可以帮助理解该事件对资产价格的影响。\n\n时间序列建模面临的挑战和局限包括：\n\n1. 信噪比低：金融时间序列的信噪比往往较低，难以区分有意义的模式与随机噪声。这可能降低时间序列模型生成可靠交易信号的能力。\n2. 非平稳性：许多金融时间序列是非平稳的，也就是说，它们的统计性质会随时间变化。这违背了许多传统时间序列模型的假设，可能导致预测不准确。\n3. 过拟合：模型可能对历史数据过拟合，导致样本外表现不佳。\n4. 局限于时间序列信息：时间序列模型通常只依赖过去的价格或收益率数据。它们不纳入可能有助于预测未来收益率的其他类型信息（例如基本面数据、宏观经济指标）。\n5. $\\mu$ 比自相关更重要：在金融应用中（例如用趋势跟踪构建量化策略），趋势项 $\\mu$ 比自相关重要得多。（习题课将详细讲解这一说法。）\n\n与横截面模型的比较（例如多因子模型，稍后会讨论！！！）"
+  },
+  {
+   "page": 68,
+   "md": "1. 因子模型：因子模型（如 Fama–French 三因子模型）考虑范围更广的一组变量来解释资产收益率。这些变量可以包括价值、规模、动量以及其他基本面或技术因子。因子模型可用于构建利用资产间横截面差异的投资组合，从而有望获得更好的风险调整后收益率。\n2. 横截面方法：横截面方法可以识别同一时点资产之间的相对错误定价，这对构建多空投资组合尤其有用。\n3. 多样化的信息：通过纳入多个因子，这些模型可以涵盖更广泛的信息，从而有望形成更稳健、更多元化的投资策略。\n\n#### **示例：时间序列动量**\n\n时间序列动量是将时间序列分析应用于投资策略的一个著名例子（参见 **Moskowitz 等，2012**，在 Google 学术上的被引次数超过 1700 次！！）。这种策略用某一段时期（例如过去 $n$ 天）的平均收益率估计趋势项 $\\mu$，以预测未来收益率：\n\n$$\n\\hat{\\mu} = \\frac{1}{n}\\sum_{i=0}^{n-1} r_{t-i}. \\tag{164}\n$$\n\n我们将在习题课上详细讲解趋势跟踪策略。\n\n## 参考文献\n\nBollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. *Journal of Econometrics 31*(3), 307–327.\n\nBox, G. and G. Jenkins (1970). *Time Series Analysis: Forecasting and Control*. San Francisco: Holden-Day.\n\nEngle, R. F. (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. *Econometrica 50*(4), 987–1008.\n\nGranger, C. W. J. and P. Newbold (1974). Spurious regressions in econometrics. *Journal of Econometrics 2*(2), 111–120.\n\nMoskowitz, T. J., Y. H. Ooi, and L. H. Pedersen (2012). Time series momentum. *Journal of Financial Economics 104*(2), 228–250.\n\nPhillips, P. C. B. and S. Ouliaris (1990). Asymptotic properties of residual based test for cointegration. *Econometrica 58*(1), 165–193.\n\nTsay, R. S. (2005). *Analysis of Financial Time Series (2nd ed.)*. Wiley."
+  }
+ ]
+}

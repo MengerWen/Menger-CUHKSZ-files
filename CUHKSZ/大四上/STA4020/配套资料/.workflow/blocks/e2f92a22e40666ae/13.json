@@ -1,0 +1,28 @@
+{
+ "pages": [
+  {
+   "page": 13,
+   "md": "值将等于股价序列的滞后 1 阶自相关系数。如果股价近似遵循随机游走，滞后 1 阶自相关系数就非常接近 1。因此，在用今天的股价预测明天股价的模型中，预测值与实际值的相关系数会非常接近 1。这可能造成模型相当准确的错觉。遗憾的是，这个模型在任何时点的预测收益率始终为 0，因此无法用于生成交易信号。\n\n我见过无数学术文章对资产*价格*而非*收益率*建立自回归模型。自变量包括历史价格，这些文章将历史价格与其他基本面或宏观经济数据结合起来，预测下一个交易日的股价。显然，这类模型会“精确地无用”。\n\n图 5 展示了一个随机游走序列。从自相关函数（ACF，图 6）可以看出，当滞后阶数 $k$ 相对于时间序列的长度较小时，自相关系数非常接近 1。这源于随机游走本身的性质。\n\n[[FIG:173,372,836,692|随机游走序列]]\n\n图 5：随机游走\n\n事实上，如果（对数）股价严格遵循随机游走，时间序列的方差将随时间线性增长。这意味着从长期来看，它会表现出显著的波动性。图 7 展示了来自同一分布的 15 条随机游走轨迹。随着时间推移，对应观测值的波动性增大，体现了其随机性。"
+  },
+  {
+   "page": 14,
+   "md": "[[FIG:173,72,836,386|随机游走的自相关函数]]\n\n图 6：随机游走的自相关函数\n\n[[FIG:171,438,836,755|15 条随机游走轨迹与正负一个标准差]]\n\n图 7：随机游走轨迹\n\n## 5 AR、MA、ARMA 和 ARIMA 模型\n\n### 5.1 滞后算子\n\n;"
+  },
+  {
+   "page": 15,
+   "md": "### 5.2 自回归（AR）模型\n\n#### 5.2.1 定义\n\n自回归（AR）模型是一种回归模型，它以时间序列的过去值为自变量，通过这些值的线性组合来预测该时间序列。从数学上说，满足下列关系的时间序列 $\\{r_t\\}$ 称为 $p$ 阶自回归模型，记为 AR($p$) 模型：\n\n$$\n\\begin{aligned}\nr_t &= \\alpha_1r_{t-1}+\\alpha_2r_{t-2}+\\cdots+\\alpha_pr_{t-p}+w_t \\\\\n&= \\sum_{i=1}^{p}\\alpha_i r_{t-i}+w_t.\n\\end{aligned}\\tag{12}\n$$\n\n我们也可以用滞后算子 $B$ 简化记法。使用这一算子，AR($p$) 模型可写为：\n\n$$\n(1-\\alpha_1B-\\alpha_2B^2-\\cdots-\\alpha_pB^p)r_t=w_t.\\tag{13}\n$$\n\n显然，这是一个线性回归模型。与传统线性回归的区别在于，自变量是序列自身（历史观测值），而非其他变量，这就是自回归中“自”的由来。此外，$p$ 阶意味着模型用当前时点 $t$ 之前的 $p$ 个观测值作为自变量来对 $r_t$ 建模。该模型表明，$r_t$ 可以表示为时点 $t$ 之前的 $p$ 个观测值的线性组合加上随机误差 $w_t$。\n\n$p$ 可以取任意正整数，因此最简单的自回归模型是 AR(1) 模型（其中 $p=1$）。在上述定义中，我们没有考虑截距项。如果所研究的时间序列需要截距项，可以在回归模型的右边加上常数项 $\\alpha_0$：\n\n$$\nr_t=\\alpha_0+\\alpha_1r_{t-1}+\\alpha_2r_{t-2}+\\cdots+\\alpha_pr_{t-p}+w_t.\\tag{14}\n$$\n\n**平稳性**\n\n对于 $p$ 阶 AR 模型，其**特征方程**定义为：\n\n$$\n1-\\alpha_1x-\\alpha_2x^2-\\cdots-\\alpha_px^p=0.\\tag{15}\n$$\n\n这是一个 $p$ 次多项式方程，有 $p$ 个解，其中可能包含实数解和复数解。这 $p$ 个解的**倒数**称为**特征根**。自回归模型的平稳性要求该模型特征方程的所有特征根的模都小于 1。\n\n**注**：这里我采用 **Tsay (2005)** 的定义，特征根是特征方程各解的**倒数**，因此平稳性要求特征根的模**小于** 1。等价地，平稳性要求所有解的模都**大于** 1。在"
+  },
+  {
+   "page": 16,
+   "md": "许多文献中，特征方程的解直接称为特征根，此时平稳性要求特征根（即方程的解）的模大于 1。\n\n根据这一要求，立即可知随机工作过程（由于 $x_t=x_{t-1}+w_t$，可视为一种特殊的 AR(1) 过程）不平稳。这是因为该模型的特征方程为 $1-x=0$，其特征根为 1。由于该根不小于 1，所以该过程不平稳。\n\n**无条件均值**\n\n对于没有截距项的平稳 $p$ 阶 AR 模型，*无条件*均值为 0。如果有截距项 $\\alpha_0$，可以对 AR($p$) 模型两边取期望，推导出该序列的*无条件*均值：\n\n$$\n\\mathbb{E}[r_t]=\\mathbb{E}[\\alpha_0+\\alpha_1r_{t-1}+\\alpha_2r_{t-2}+\\cdots+\\alpha_pr_{t-p}+w_t].\\tag{16}\n$$\n\n由于 $\\mathbb{E}[w_t]=0$，有：\n\n$$\n\\mu=\\alpha_0+\\alpha_1\\mathbb{E}[r_{t-1}]+\\alpha_2\\mathbb{E}[r_{t-2}]+\\cdots+\\alpha_p\\mathbb{E}[r_{t-p}].\\tag{17}\n$$\n\n由于 $r_t$ 平稳，$\\mathbb{E}[r_t]=\\mathbb{E}[r_{t-1}]=\\cdots=\\mathbb{E}[r_{t-p}]=\\mu$：\n\n$$\n\\mu=\\alpha_0+\\alpha_1\\mu+\\alpha_2\\mu+\\cdots+\\alpha_p\\mu.\\tag{18}\n$$\n\n因此：\n\n$$\n\\mu=\\frac{\\alpha_0}{1-\\alpha_1-\\cdots-\\alpha_p}.\\tag{19}\n$$\n\n这表明，序列的均值取决于截距项和自回归系数之和。如果没有截距项（$\\alpha_0=0$），均值为零。\n\n**方差**\n\n考虑 AR($p$) 模型 $r_t=\\alpha_1r_{t-1}+\\alpha_2r_{t-2}+\\cdots+\\alpha_pr_{t-p}+w_t$。这些参数与该过程的协方差函数（即方差 $\\operatorname{var}(r_t)$，以及不同滞后阶数 $k$ 下的自协方差 $\\gamma_k$ 和自相关系数 $\\rho_k$）之间存在直接的对应关系，也可以利用这一关系从自相关函数反求参数。这要用到"
+  },
+  {
+   "page": 17,
+   "md": "尤尔–沃克方程：\n\n$$\n\\begin{aligned}\n\\gamma_1 &= \\alpha_1\\gamma_0+\\alpha_2\\gamma_{-1}+\\alpha_3\\gamma_{-2}+\\cdots+\\alpha_p\\gamma_{1-p}, \\\\\n\\gamma_2 &= \\alpha_1\\gamma_1+\\alpha_2\\gamma_0+\\alpha_3\\gamma_{-1}+\\cdots+\\alpha_p\\gamma_{1-p+1}, \\\\\n\\gamma_3 &= \\alpha_1\\gamma_2+\\alpha_2\\gamma_1+\\alpha_3\\gamma_0+\\cdots+\\alpha_p\\gamma_{1-p+2}, \\\\\n&\\vdots \\\\\n\\gamma_p &= \\alpha_1\\gamma_{p-1}+\\alpha_2\\gamma_{p-2}+\\alpha_3\\gamma_{p-3}+\\cdots+\\alpha_p\\gamma_0, \\\\\n\\gamma_0 &= \\alpha_1\\gamma_1+\\alpha_2\\gamma_2+\\cdots+\\alpha_p\\gamma_p+\\sigma^2.\n\\end{aligned}\\tag{20}\n$$\n\n通过上述由 $p+1$ 个尤尔–沃克方程组成的方程组，可以求出 $\\{\\alpha_1,\\alpha_2,\\alpha_3,\\cdots,\\alpha_p,\\sigma^2\\}$ 这 $p+1$ 个参数。这样就可以用**矩估计法**估计模型参数。用自相关系数表示，有：\n\n$$\n\\rho_k=\\sum_{i=1}^{p}\\alpha_i\\rho_{k-i},\\quad k>0.\\tag{21}\n$$\n\n对于方差，即 $\\gamma_0$，利用最后一个方程以及 $\\gamma_k=\\rho_k\\gamma_0$，可以推得：\n\n$$\n\\begin{aligned}\n\\gamma_0 &= \\alpha_1\\gamma_1+\\alpha_2\\gamma_2+\\cdots+\\alpha_p\\gamma_p+\\sigma^2, \\\\\n&= \\alpha_1\\rho_1\\gamma_0+\\alpha_2\\rho_2\\gamma_0+\\cdots+\\alpha_p\\rho_p\\gamma_0+\\sigma^2, \\\\\n&= \\gamma_0\\left(\\alpha_1\\rho_1+\\alpha_2\\rho_2+\\cdots+\\alpha_p\\rho_p\\right)+\\sigma^2,\n\\end{aligned}\\tag{22}\n$$\n\n或者\n\n$$\n\\gamma_0=\\frac{\\sigma^2}{1-\\alpha_1\\rho_1-\\alpha_2\\rho_2-\\cdots-\\alpha_p\\rho_p}.\\tag{23}\n$$\n\n在实际应用中，使用 AR 模型必须确定模型的阶数 $p$，并估计模型参数。第 6 节将讨论这些问题。\n\n#### 5.2.2 AR(1) 模型\n\nAR(1) 模型，即一阶自回归模型，是一种基本的时间序列模型。在该模型中，序列的当前值以前一期的值为基础，再加上一个随机误差项。从数学上说，AR(1) 过程 $\\{r_t\\}$ 可定义为：\n\n$$\nr_t=\\alpha_0+\\alpha_1r_{t-1}+w_t,\\tag{24}\n$$\n\n其中，$\\alpha_0$ 是截距项，$\\alpha_1$ 是自回归系数，$w_t$ 是均值为零、方差为 $\\sigma^2$ 的白噪声误差项。AR(1) 模型要满足弱平稳性，$\\alpha_1$ 的绝对值必须小于 1（即 $|\\alpha_1|<1$）。\n\n在平稳性假设下，AR(1) 过程的*无条件*均值易于"
+  },
+  {
+   "page": 18,
+   "md": "求得：\n\n$$\n\\begin{aligned}\n&\\phantom{\\Rightarrow}\\quad \\mathbb{E}[r_t]=\\alpha_0+\\alpha_1\\mathbb{E}[r_{t-1}], \\\\\n&\\Rightarrow\\quad \\mu=\\alpha_0+\\alpha_1\\mu, \\\\\n&\\Rightarrow\\quad \\mu=\\frac{\\alpha_0}{1-\\alpha_1}.\n\\end{aligned}\\tag{25}\n$$\n\n方差可以利用尤尔–沃克方程推导：\n\n$$\n\\begin{aligned}\n\\gamma_1 &= \\alpha_1\\gamma_0, \\\\\n\\gamma_0 &= \\alpha_1\\gamma_1+\\sigma^2.\n\\end{aligned}\\tag{26}\n$$\n\n代入 $\\gamma_1$ 的表达式，得到 $\\gamma_0=\\alpha_1^2\\gamma_0+\\sigma^2$。因此：\n\n$$\n\\operatorname{var}(r_t)=\\gamma_0=\\frac{\\sigma^2}{1-\\alpha_1^2}.\\tag{27}\n$$\n\nAR(1) 过程的自相关函数为：\n\n$$\n\\rho_k=\\alpha_1^k,\\quad k\\geq 0.\\tag{28}\n$$\n\n这意味着，对于平稳的 AR(1) 过程，即 $|\\alpha_1|<1$ 的情形，自相关函数随着滞后阶数增加呈指数衰减。见图 8 中的示例。\n\n[[FIG:173,488,837,858|AR(1) 时间序列的自相关函数和偏自相关函数]]\n\n图 8：AR(1) 的自相关函数和偏自相关函数"
+  }
+ ]
+}

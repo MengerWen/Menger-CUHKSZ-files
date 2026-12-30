@@ -1,0 +1,40 @@
+{
+ "pages": [
+  {
+   "page": 41,
+   "md": "## 6. 风险溢价主成分分析"
+  },
+  {
+   "page": 42,
+   "md": "### 动机\n\n- 传统主成分分析（PCA）从样本协方差矩阵中提取潜在因子，因此侧重于收益率的共同变动。\n- 但在资产定价中，我们也关注一阶矩信息，因为预期收益率和风险溢价是核心研究对象。\n- 这自然引出一个问题：能否调整因子提取问题，使 PCA 也能反映定价信息？"
+  },
+  {
+   "page": 43,
+   "md": "### 最小二乘视角\n\n- 对协方差矩阵 $\\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}=\\frac{1}{T}\\mathbf{R}^\\top\\mathbf{R}-\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top$ 做 PCA，等价于求解以下最小二乘优化问题。\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\tilde{\\mathbf{F}}}\\frac{1}{NT}\\sum_{n=1}^{N}\\sum_{t=1}^{T}\\left(\\tilde{R}_{t,n}-\\tilde{\\mathbf{F}}_t^\\top\\boldsymbol{\\Lambda}_n\\right)^2\\qquad\\text{其中 }\\tilde{\\mathbf{F}}=\\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}(\\boldsymbol{\\Lambda}^\\top\\boldsymbol{\\Lambda})^{-1},\n  $$\n\n  其中，$\\tilde{\\mathbf{F}}_t^\\top$ 是 $\\tilde{\\mathbf{F}}$ 的第 $t$ 行（因此 $\\tilde{\\mathbf{F}}_t^\\top$ 是一个 $1\\times K$ 的行向量），而 $\\boldsymbol{\\Lambda}_n^\\top$ 是 $\\boldsymbol{\\Lambda}$ 的第 $n$ 行（因此 $\\boldsymbol{\\Lambda}_n^\\top$ 是一个 $1\\times K$ 的行向量）。\n- 写成矩阵形式如下。\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\tilde{\\mathbf{F}}}\\frac{1}{NT}\\left\\|\\tilde{\\mathbf{R}}-\\tilde{\\mathbf{F}}\\boldsymbol{\\Lambda}^\\top\\right\\|_F^2.\n  $$"
+  },
+  {
+   "page": 44,
+   "md": "- 在约束 $\\tilde{\\mathbf{F}}=\\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}(\\boldsymbol{\\Lambda}^\\top\\boldsymbol{\\Lambda})^{-1}$ 下，可以写成\n\n  $$\n  \\tilde{\\mathbf{R}}-\\tilde{\\mathbf{F}}\\boldsymbol{\\Lambda}^\\top=\\tilde{\\mathbf{R}}-\\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}(\\boldsymbol{\\Lambda}^\\top\\boldsymbol{\\Lambda})^{-1}\\boldsymbol{\\Lambda}^\\top.\n  $$\n- 正交补投影矩阵为\n\n  $$\n  \\mathbf{M}=\\mathbf{I}_N-\\boldsymbol{\\Lambda}(\\boldsymbol{\\Lambda}^\\top\\boldsymbol{\\Lambda})^{-1}\\boldsymbol{\\Lambda}^\\top.\n  $$\n- 于是得到\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\tilde{\\mathbf{F}}}\\frac{1}{NT}\\left\\|\\tilde{\\mathbf{R}}\\mathbf{M}\\right\\|_F^2.\n  $$"
+  },
+  {
+   "page": 45,
+   "md": "### 一个有用的视角\n\n- 取迹运算 $\\operatorname{tr}()$ 满足 $\\|\\mathbf{A}\\|_F^2=\\operatorname{tr}(\\mathbf{A}^\\top\\mathbf{A})=\\operatorname{tr}(\\mathbf{A}\\mathbf{A}^\\top)$。\n- 因此有\n\n  $$\n  \\frac{1}{NT}\\left\\|\\tilde{\\mathbf{R}}\\mathbf{M}\\right\\|_F^2=\\frac{1}{NT}\\operatorname{tr}\\left[(\\tilde{\\mathbf{R}}\\mathbf{M})^\\top(\\tilde{\\mathbf{R}}\\mathbf{M})\\right]=\\frac{1}{NT}\\operatorname{tr}\\left[\\mathbf{M}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}\\mathbf{M}\\right].\n  $$\n- 可以从右向左理解这个等式。最小化 $\\frac{1}{NT}\\operatorname{tr}\\left[\\mathbf{M}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}\\mathbf{M}\\right]$ 等价于最小化 $\\frac{1}{NT}\\|\\tilde{\\mathbf{R}}\\mathbf{M}\\|_F^2$。而 $\\frac{1}{NT}\\|\\tilde{\\mathbf{R}}\\mathbf{M}\\|_F^2$ 就是原目标函数的矩阵形式，优化原目标函数等价于对样本协方差矩阵 $\\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}$ 做 PCA。\n\n<span style=\"border:1px solid;padding:0.25em 0.5em\">$\\frac{1}{NT}\\operatorname{tr}\\left[\\mathbf{M}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}\\mathbf{M}\\right]$ 中间的矩阵 $\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}$ 就是将 $\\mathbf{S}$ 按比例缩放后得到的矩阵。</span>"
+  },
+  {
+   "page": 46,
+   "md": "### 推广这一思路\n\n- 传统的潜在因子研究对 $\\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^\\top\\tilde{\\mathbf{R}}$ 做 PCA，等价于求解\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\tilde{\\mathbf{F}}}\\frac{1}{NT}\\left\\|\\tilde{\\mathbf{R}}-\\tilde{\\mathbf{F}}\\boldsymbol{\\Lambda}^\\top\\right\\|_F^2.\n  $$\n- 不过，上述等价关系表明，我们可以**调整优化问题的目标函数**。一旦利用取迹运算将其化为最小化 $\\frac{1}{NT}\\operatorname{tr}[\\mathbf{M}\\mathbf{A}\\mathbf{M}]$ 的形式，求解调整后的优化问题就等价于对 $\\mathbf{A}$（或其按比例缩放后的矩阵，例如 $\\frac{1}{T}\\mathbf{A}$）做 PCA。"
+  },
+  {
+   "page": 47,
+   "md": "### RP-PCA 的目标函数\n\n- 为纳入定价信息，考虑以下目标函数。\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\mathbf{F}}\\frac{1}{NT}\\sum_{n=1}^{N}\\sum_{t=1}^{T}\\left(R_{t,n}-\\mathbf{F}_t^\\top\\boldsymbol{\\Lambda}_n\\right)^2+\\frac{\\gamma}{N}\\sum_{n=1}^{N}\\left(\\bar{R}_n-\\boldsymbol{\\Lambda}_n^\\top\\bar{\\mathbf{F}}\\right)^2\n  $$\n\n  约束条件为\n\n  $$\n  \\mathbf{F}=\\mathbf{R}\\boldsymbol{\\Lambda}(\\boldsymbol{\\Lambda}^\\top\\boldsymbol{\\Lambda})^{-1}.\n  $$\n- 第一项衡量时间序列的拟合程度，第二项惩罚横截面定价误差。\n- 系数 $\\gamma$ 决定两项的相对权重。"
+  },
+  {
+   "page": 48,
+   "md": "- 将目标函数改写为矩阵形式。\n\n  $$\n  \\frac{1}{NT}\\left\\|\\mathbf{R}-\\mathbf{F}\\boldsymbol{\\Lambda}^\\top\\right\\|_F^2+\\frac{\\gamma}{N}\\left\\|\\bar{\\mathbf{R}}-\\boldsymbol{\\Lambda}\\bar{\\mathbf{F}}\\right\\|_F^2.\n  $$\n- 利用取迹运算，可以证明目标函数可表示为\n\n  $$\n  \\frac{1}{NT}\\operatorname{tr}\\left[\\mathbf{M}\\left(\\mathbf{R}^\\top\\mathbf{R}+\\gamma T\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top\\right)\\mathbf{M}\\right].\n  $$\n\n**来推导一下。**"
+  },
+  {
+   "page": 49,
+   "md": "### 与 PCA 的联系\n\n$$\n\\frac{1}{NT}\\operatorname{tr}\\left[\\mathbf{M}\\left(\\mathbf{R}^\\top\\mathbf{R}+\\gamma T\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top\\right)\\mathbf{M}\\right].\n$$\n\n- 可以直接看出，中间的矩阵是 $\\mathbf{R}^\\top\\mathbf{R}+\\gamma T\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top$，求解新的优化问题等价于对下列矩阵做特征分解。\n\n  $$\n  \\boldsymbol{\\Sigma}_{\\mathrm{RP}}=\\frac{1}{T}\\left[\\mathbf{R}^\\top\\mathbf{R}+\\gamma T\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top\\right]=\\frac{1}{T}\\mathbf{R}^\\top\\mathbf{R}+\\gamma\\bar{\\mathbf{R}}\\bar{\\mathbf{R}}^\\top.\n  $$\n- 由于目标函数同时考虑了资产收益率的时间序列信息和横截面信息，这种方法称为**风险溢价主成分分析**（RP-PCA）。\n- 当 $\\gamma=-1$ 时，$\\boldsymbol{\\Sigma}_{\\mathrm{RP}}$ 化为样本协方差矩阵，RP-PCA 与传统 PCA 一致。"
+  }
+ ]
+}

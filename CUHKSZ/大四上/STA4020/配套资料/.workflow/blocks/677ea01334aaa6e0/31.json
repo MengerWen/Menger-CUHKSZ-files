@@ -1,0 +1,16 @@
+{
+ "pages": [
+  {
+   "page": 31,
+   "md": "### 投资者观点通常具有不确定性\n\n- 到目前为止，我们一直假定观点严格成立，并将其写成\n  $$\n  \\mathbf{P}\\boldsymbol{\\mu}^{e}=\\boldsymbol{q}.\n  $$\n- 但在实践中，投资者很少能完全确定自己的观点。\n- 因此，Black–Litterman 模型放宽了这种确定性表示，将其写成\n  $$\n  \\mathbf{P}\\boldsymbol{\\mu}^{e}=\\boldsymbol{q}+e,\n  $$\n  其中 $e$ 表示**观点的不确定性**。\n- 这意味着，模型将观点视为有信息价值的信号，而非完全准确的事实。"
+  },
+  {
+   "page": 32,
+   "md": "- 将不确定性项建模为\n  $$\n  e\\sim\\mathcal{N}(\\mathbf{0},\\boldsymbol{\\Omega}),\n  $$\n  其中 $\\boldsymbol{\\Omega}$ 是观点不确定性的协方差矩阵。\n- 因此，\n  $$\n  \\mathbf{P}\\boldsymbol{\\mu}^{e}\\sim\\mathcal{N}(\\boldsymbol{q},\\boldsymbol{\\Omega}).\n  $$\n- 在许多应用中，将 $\\boldsymbol{\\Omega}$ 设为对角矩阵。\n- 这意味着，模型假定不同观点的误差相互独立，同时允许每条观点各有自己的置信程度。"
+  },
+  {
+   "page": 33,
+   "md": "### $\\Omega$ 有什么作用？\n\n- 矩阵 $\\boldsymbol{\\Omega}$ 量化了投资者对每条观点的置信程度。\n- 对角元素越小，观点的不确定性越小，因此置信程度越高。\n- 对角元素越大，置信程度越低。\n- 这使 Black–Litterman 模型能够区分两种观点。\n  - 投资者深信的判断；\n  - 投资者暂时持有的看法。\n\n<span style=\"border:1px solid;display:inline-block;padding:0.2em 0.5em\">**各条观点以不同的强度进入模型，$\\Omega$ 决定每条观点应有多大的影响。**</span>"
+  }
+ ]
+}

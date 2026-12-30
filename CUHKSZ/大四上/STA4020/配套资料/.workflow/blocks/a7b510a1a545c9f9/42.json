@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 42,
+   "md": "## 6. 从波动率到条件协方差"
+  },
+  {
+   "page": 43,
+   "md": "### 结合结构与动态\n\n- 第 7 讲重点讨论了**协方差结构**：\n  - 收缩估计量，\n  - 因子风险模型（例如 Barra）。\n- 第 8 讲到目前为止重点讨论了**时间序列动态**：\n  - EWMA，\n  - ARCH/GARCH。\n- 本节的目标是把这两部分结合起来，构建一个更实用的条件协方差模型。\n- 我们希望协方差预测满足以下要求：\n  - 结构稳定，\n  - 能反映近期市场状况，\n  - 在数学上有效。"
+  },
+  {
+   "page": 44,
+   "md": "### 波动率－相关性分解作为建模工具\n\n- 协方差矩阵总可以写成\n\n  $$\n  \\boldsymbol{\\Sigma}_{t+1|t}=\\mathbf{D}_{t+1|t}\\mathbf{C}_{t+1|t}\\mathbf{D}_{t+1|t},\n  $$\n\n  其中，$\\mathbf{D}_{t+1|t}$ 是由条件标准差构成的对角矩阵，$\\mathbf{C}_{t+1|t}$ 是相关矩阵。\n- 这个分解既是一个代数恒等式，也可以用作**建模框架**。\n- 它将以下两部分分开：\n  - 各资产的波动率尺度，\n  - 资产之间的依赖结构。\n- 正是这种分离让我们能够把*稳定的结构*与*动态更新*结合起来。"
+  },
+  {
+   "page": 45,
+   "md": "### 通过波动率重缩放在资产层面整合\n\n- 假设我们通过某种基准方法得到了一个*稳定的*协方差估计 $\\widehat{\\boldsymbol{\\Sigma}}^\\star$。\n- 将它分解为：\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}^\\star=\\widehat{\\mathbf{D}}^\\star\\widehat{\\mathbf{C}}^\\star\\widehat{\\mathbf{D}}^\\star.\n  $$\n\n- 通过上文的单变量模型，我们得到了各资产更新后的波动率预测：\n\n  $$\n  \\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}.\n  $$\n\n- 一个自然的条件协方差预测是：\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}_{t+1|t}=\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}\\widehat{\\mathbf{C}}^\\star\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}.\n  $$\n\n- **思路**：保留稳定估计中的依赖结构（$\\widehat{\\mathbf{C}}^\\star$），利用近期时间序列信息重新缩放波动率。"
+  },
+  {
+   "page": 46,
+   "md": "- 一个自然的问题是，为什么要分解协方差矩阵？\n- **实证依据**：相关性和波动率在不同的时间尺度上变化。\n  - 波动率变化较快（日度或周度变动），\n  - 相关结构变化较慢，在高维情况下尤其如此。\n- **统计依据**：相关性出了名地难以精确估计。\n  - 直接估计 $N(N-1)/2$ 个相关系数需要大量数据，\n  - 相关系数估计中的小误差会累积成较大的协方差误差。\n- **实践依据**：只更新变化快的部分（波动率），保留变化慢的部分（依赖结构）。"
+  },
+  {
+   "page": 47,
+   "md": "### 选择 $\\widehat{\\mathbf{C}}^\\star$ 的几种构造方法\n\n- 重缩放方法需要一个稳定且有效的相关矩阵 $\\widehat{\\mathbf{C}}^\\star$。\n- 有几种构造方法可供选择：\n  - **恒定相关**：假设对所有 $i\\ne j$，都有 $\\rho_{ij}=\\rho$（参数极少，但限制过强），\n  - **收缩估计量**：将样本相关矩阵向一个具有特定结构的目标（例如单位矩阵）收缩，\n  - **因子模型**：利用因子结构得到隐含的低秩相关矩阵（Barra 类模型），\n  - **历史平均**：使用较长历史样本计算的样本相关矩阵（做法简单，但在高维情况下噪声较大）。\n- $\\widehat{\\mathbf{C}}^\\star$ 的选择会影响协方差预测的质量。"
+  },
+  {
+   "page": 48,
+   "md": "### 半正定性与矩阵的有效性\n\n- 协方差预测矩阵必须是半正定的。\n- 这保证了对任意投资组合权重 $\\boldsymbol{w}$，都有\n\n  $$\n  \\boldsymbol{w}^{\\top}\\widehat{\\boldsymbol{\\Sigma}}_{t+1|t}\\boldsymbol{w}\\ge 0.\n  $$\n\n- 波动率－相关性分解在这里同样有用。\n- 如果 $\\widehat{\\mathbf{C}}^\\star$ 是有效的相关矩阵（对角元素均为 1、对称且半正定），并且 $\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}$ 的对角元素为正，那么\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}_{t+1|t}=\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}\\widehat{\\mathbf{C}}^\\star\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{t+1|t}\n  $$\n\n  自然就是半正定的。\n- 因此，构造 $\\widehat{\\mathbf{C}}^\\star$ 时必须保证它具备这些性质。"
+  },
+  {
+   "page": 49,
+   "md": "### 从资产层面过渡到因子层面\n\n- 到目前为止，我们讨论的是在*资产层面*进行重缩放的思路。实际应用中，$\\widehat{\\boldsymbol{\\Sigma}}^\\star$ 本身也需要根据数据估计。\n- 第 7 讲介绍了**因子模型**，这是一种为包含大量资产的横截面构建 $\\widehat{\\boldsymbol{\\Sigma}}^\\star$ 的可靠方法：\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}^\\star=\\beta\\widehat{\\boldsymbol{\\Sigma}}_f^\\star\\beta^{\\top}+\\widehat{\\boldsymbol{\\Sigma}}_u^\\star.\n  $$\n\n- 一个自然的问题是，既然已经有了 $\\widehat{\\boldsymbol{\\Sigma}}^\\star$，为什么不直接在资产层面分解并重缩放？\n- **回答**：可以这样做。利用因子结构可以在*更低的维度上更稳定地实现*：\n  - 因子数 $K$ 远小于资产数 $N$（$K\\ll N$），\n  - 因子协方差和特质方差更容易进行动态建模，\n  - 同样的重缩放思路依然适用，而且在这个空间中估计更可靠。"
+  },
+  {
+   "page": 50,
+   "md": "### 因子层面的实现方法 I：重缩放因子协方差\n\n- 因子收益率构成一个低维多变量时间序列，因此动态协方差建模更容易处理。\n- 我们在因子层面应用同样的重缩放思路：\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}_{f,t+1|t}=\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{f,t+1|t}\\widehat{\\mathbf{C}}_f^\\star\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{f,t+1|t},\n  $$\n\n  其中：\n  - $\\widehat{\\mathbf{D}}^{\\mathrm{ts}}_{f,t+1|t}$ 通过对各因子收益率序列应用单变量 GARCH/EWMA 得到，\n  - $\\widehat{\\mathbf{C}}_f^\\star$ 来自第 7 讲的稳定因子协方差估计。\n- 这里沿用同样的整合思路，保留因子的依赖结构，更新因子波动率。"
+  },
+  {
+   "page": 51,
+   "md": "- 同样的思路也适用于特质收益率。\n- 令 $\\widehat{u}_{i,t}$ 表示资产 $i$ 的估计特质收益率。\n- 可以对每个特质收益率序列应用 EWMA 或 GARCH，得到随时间变化的预测：\n\n  $$\n  \\widehat{\\sigma}^{2,\\mathrm{ts}}_{u,i,t+1|t}.\n  $$\n\n- 于是\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}_{u,t+1|t}=\\operatorname{diag}\\left(\\widehat{\\sigma}^{2}_{u,1,t+1|t},\\ldots,\\widehat{\\sigma}^{2}_{u,N,t+1|t}\\right).\n  $$\n\n- 这样，残差风险也能随市场状况的变化而调整。"
+  },
+  {
+   "page": 52,
+   "md": "### 因子层面的实现方法 II：混合因子协方差\n\n- 除了重缩放固定的相关矩阵，也可以直接混合两个因子协方差估计：\n\n  $$\n  \\widehat{\\boldsymbol{\\Sigma}}_{f,t+1|t}=\\eta_f\\widehat{\\boldsymbol{\\Sigma}}_f^\\star+(1-\\eta_f)\\widehat{\\boldsymbol{\\Sigma}}^{\\mathrm{ts}}_{f,t+1|t},\\qquad 0\\le\\eta_f\\le 1.\n  $$\n\n- 其中：\n  - $\\widehat{\\boldsymbol{\\Sigma}}_f^\\star$ 是稳定的因子协方差估计（来自第 7 讲），\n  - $\\widehat{\\boldsymbol{\\Sigma}}^{\\mathrm{ts}}_{f,t+1|t}$ 是动态因子协方差预测（对各因子收益率序列应用单变量 GARCH/EWMA，再结合固定相关矩阵或简单的 DCC 式更新。由于 $K$ 较小，这种做法易于实施），\n  - $\\eta_f$ 是调节稳定性与响应速度各自权重的参数。\n- 这样可以清楚地看到两者之间的权衡：\n  - $\\eta_f$ 较大 $\\Rightarrow$ 稳定性的权重更大，\n  - $\\eta_f$ 较小 $\\Rightarrow$ 近期动态的权重更大。"
+  },
+  {
+   "page": 53,
+   "md": "- 第 7 讲强调，特质方差估计可能含有较多噪声，可以用收缩或经验贝叶斯方法提高估计的稳定性。\n- 令 $\\widehat{\\sigma}^{2,\\mathrm{EB}}_{u,i}$ 表示一个稳定的特质方差基准（例如收缩估计）。\n- 第 8 讲给出了一个短期动态信号 $\\widehat{\\sigma}^{2,\\mathrm{ts}}_{u,i,t+1|t}$。\n- 一种简单的组合预测把两者混合起来：\n\n  $$\n  \\widehat{\\sigma}^{2}_{u,i,t+1|t}=\\eta_{u,i}\\widehat{\\sigma}^{2,\\mathrm{EB}}_{u,i}+(1-\\eta_{u,i})\\widehat{\\sigma}^{2,\\mathrm{ts}}_{u,i,t+1|t}.\n  $$\n\n- 这样，横截面上的稳定化和时间序列动态就能相互配合。\n- **注意**：这是上一页因子协方差混合方法*在特质风险上的对应做法*。"
+  }
+ ]
+}

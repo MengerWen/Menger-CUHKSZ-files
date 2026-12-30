@@ -1,0 +1,20 @@
+{
+ "pages": [
+  {
+   "page": 58,
+   "md": "### 操作步骤\n\n- **步骤 1** 对 $\\hat{\\boldsymbol{\\Sigma}}_f$ 进行特征分解，得到 $\\mathbf{U}$ 和 $\\mathbf{D}$。\n- **步骤 2** 令 $D_k$ 表示 $\\mathbf{D}$ 的第 $k$ 个对角元素。假设第 $k$ 个特征因子组合的收益率服从正态分布 $\\mathcal{N}(0,D_k)$。在第 $m$ 次模拟中，生成特征因子 $k$ 在全部 $T$ 个时期的收益率序列。对全部 $K$ 个特征因子执行这一操作，得到一个 $K\\times T$ 的收益率矩阵，记为 $\\mathbf{b}_m$。然后，用 $\\mathbf{b}_m$ 和 $\\mathbf{U}$ 计算因子收益率矩阵 $\\tilde{\\mathbf{f}}_m$。\n  $$\n  \\tilde{\\mathbf{f}}_m=\\mathbf{U}\\mathbf{b}_m.\n  $$\n- **步骤 3** 计算因子收益率 $\\tilde{\\mathbf{f}}_m$ 的“样本”协方差矩阵。\n  $$\n  \\tilde{\\boldsymbol{\\Sigma}}_{f,m}=\\operatorname{cov}(\\tilde{\\mathbf{f}}_m,\\tilde{\\mathbf{f}}_m).\n  $$"
+  },
+  {
+   "page": 59,
+   "md": "- **步骤 4** 对 $\\tilde{\\boldsymbol{\\Sigma}}_{f,m}$ 进行特征分解，得到对应的 $\\tilde{\\mathbf{U}}_m$ 和 $\\tilde{\\mathbf{D}}_m$。\n- **步骤 5** 由于“真实”协方差矩阵 $\\hat{\\boldsymbol{\\Sigma}}_f$ 已知，使用 $\\hat{\\boldsymbol{\\Sigma}}_f$ 和 $\\tilde{\\mathbf{U}}_m$ 计算“真实”的特征因子协方差矩阵。\n  $$\n  \\mathbf{D}_m=\\tilde{\\mathbf{U}}_m^{\\top}\\hat{\\boldsymbol{\\Sigma}}_f\\tilde{\\mathbf{U}}_m.\n  $$\n- **步骤 6** 重复步骤 2 至 5，进行 $M$ 次模拟。在每次模拟中，对于给定的特征因子 $k$，计算 $\\mathbf{D}_m$ 与 $\\tilde{\\mathbf{D}}_m$ 的第 $k$ 个对角元素之差，再对全部 $M$ 次模拟取平均，得到平均偏差。\n  $$\n  \\nu_k=\\frac{1}{M}\\sum_{m=1}^{M}\\sqrt{\\frac{D_k^{m}}{\\tilde{D}_k^{m}}}.\n  $$"
+  },
+  {
+   "page": 60,
+   "md": "- **步骤 7** 模拟假设收益率服从正态分布且具有平稳性。然而，现实中的收益率序列并不完全满足这些假设，因此还要进行缩放。\n  $$\n  \\nu_k^{s}=a(\\nu_k-1)+1,\n  $$\n  其中 $a$ 是经验系数，通常介于 1 和 2 之间。\n- **步骤 8** $\\nu_k^{s}$ 是特征因子 $k$ 的方差的*修正系数*。使用 $\\nu_k^{s}$ 调整 $\\mathbf{D}$ 和因子协方差矩阵。\n  $$\n  \\mathbf{D}_0=\\boldsymbol{\\nu}^{2}\\mathbf{D},\\qquad \\hat{\\boldsymbol{\\Sigma}}_{f,0}=\\mathbf{U}\\mathbf{D}_0\\mathbf{U}^{\\top}.\n  $$"
+  },
+  {
+   "page": 61,
+   "md": "### USE4 特征因子调整后的偏差统计量\n\n[[FIG:279,193,719,803|特征因子偏差统计量散点图]]\n\n- 来源为 Menchero、Orr 和 Wang（2011）。"
+  }
+ ]
+}

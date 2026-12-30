@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 58,
+   "md": "### 后验分布的精度与不确定性\n\n- **合并精度**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\n  $$\n  这将先验的精度与投影到资产空间的观点精度合并起来。"
+  },
+  {
+   "page": 59,
+   "md": "- **合并精度**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\n  $$\n  这将先验的精度与投影到资产空间的观点精度合并起来。\n- **求逆**\n  $$\n  \\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\n  $$\n  求逆将合并后的精度转换为后验不确定性（协方差矩阵）。"
+  },
+  {
+   "page": 60,
+   "md": "- **合并精度**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\n  $$\n  这将先验的精度与投影到资产空间的观点精度合并起来。\n- **求逆**\n  $$\n  \\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\n  $$\n  求逆将合并后的精度转换为后验不确定性（协方差矩阵）。\n\n<span style=\"border:1px solid\">**合并后的精度的逆矩阵反映了后验不确定性。**</span>"
+  },
+  {
+   "page": 61,
+   "md": "### 按精度加权合并先验与观点\n\n- **合并经精度调整的预期超额收益率**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\n  $$\n  这由两部分组成。\n  - 经精度调整的先验预期超额收益率 $(\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}$。\n  - 经精度调整的观点贡献 $\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}$。\n- 这一结果综合了先验与观点，反映各项资产的整体预期超额收益率。"
+  },
+  {
+   "page": 62,
+   "md": "- **合并经精度调整的预期超额收益率**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\n  $$\n  这由两部分组成。\n  - 经精度调整的先验预期超额收益率 $(\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}$。\n  - 经精度调整的观点贡献 $\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}$。\n- 这一结果综合了先验与观点，反映各项资产的整体预期超额收益率。\n\n<span style=\"border:1px solid\">**这一项汇总了先验与观点中经精度调整的信息。**</span>"
+  },
+  {
+   "page": 63,
+   "md": "### 后验分布的完整形式\n\n- $\\mu^e$ 的后验均值\n  $$\n  \\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\n  \\left((\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\\right)\n  $$\n- $\\mu^e$ 的后验协方差矩阵\n  $$\n  \\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\n  $$\n- $\\mu^e$ 的后验分布\n  $$\n  \\mathcal{N}\\left(\\mu^e_{\\text{posterior}},\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\\right)\n  $$\n\n<span style=\"border:1px solid\">**后验分布综合了先验信念与观点，并考虑了两者的不确定性。**</span>"
+  },
+  {
+   "page": 64,
+   "md": "### 再补充一点\n\n- $\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}$ 是后验**预期**超额收益率的协方差矩阵。进行资产配置时，我们还需要知道**收益率**的后验协方差矩阵。\n- 资产收益率的后验协方差矩阵为\n  $$\n  \\boldsymbol{\\Sigma}_{\\mathrm{BL}}=\\boldsymbol{\\Sigma}+\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1},\n  $$\n  - $\\boldsymbol{\\Sigma}$ 表示收益率围绕均值波动的不确定性。\n  - $\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}$ 表示均值本身的不确定性。\n- 在实践中，可以使用样本数据或收缩方法估计 $\\boldsymbol{\\Sigma}$。"
+  },
+  {
+   "page": 65,
+   "md": "### 为什么后验协方差会多出一项？\n\n- 在标准的均值－方差优化中，我们只有\n  $$\n  \\boldsymbol{\\Sigma}\\quad\\text{（收益率围绕均值波动的不确定性）。}\n  $$\n- 但均值本身也有**不确定性**，在观点具有主观性时尤其如此。\n- Black–Litterman 后验协方差明确区分了这两种不确定性的来源。\n  $$\n  \\underbrace{\\boldsymbol{\\Sigma}}_{\\text{收益率的不确定性}}+\\underbrace{\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}}_{\\text{均值的不确定性}}.\n  $$\n- 这个额外项对不确定性较高的观点施加惩罚，防止优化器为预期收益率难以准确确定的资产配置过高的权重。\n- 换言之，它并不改进对 $\\boldsymbol{\\Sigma}$ 本身的估计，而是提高所得投资组合权重的**稳健性**。"
+  },
+  {
+   "page": 66,
+   "md": "### 在资产配置中使用后验参数\n\n- 有了后验均值 $\\mu^e_{\\mathrm{BL}}$ 和后验协方差矩阵 $\\boldsymbol{\\Sigma}_{\\mathrm{BL}}$，我们就可以应用标准的均值－方差优化框架，求出最优投资组合权重。\n- **重要提示：**Black–Litterman 框架具有灵活性。\n  - 先验不一定要基于市场均衡收益率。\n  - 可以使用其他先验，例如长期样本均值。\n\n<span style=\"border:1px solid\">**Black–Litterman 框架的灵活性允许针对不同情景定制先验。**</span>"
+  },
+  {
+   "page": 67,
+   "md": "### 一个假设示例：从先验到单一观点\n\n- 现在回到包含七项资产的假设示例。\n- 利用市场投资组合权重 $\\boldsymbol{w}_m$、协方差矩阵 $\\boldsymbol{\\Sigma}$ 及市场风险厌恶系数 $d=2.5$，我们计算市场隐含先验\n  $$\n  \\boldsymbol{\\pi}=d\\boldsymbol{\\Sigma}\\boldsymbol{w}_m.\n  $$\n- 得到的市场权重和隐含超额收益率如下表所示。\n\n  |  | A | B | C | D | E | F | G |\n  | --- | --- | --- | --- | --- | --- | --- | --- |\n  | $w_m$ | 1.6% | 2.2% | 5.2% | 5.5% | 11.6% | 12.4% | 61.5% |\n  | $\\pi$ | 3.94% | 6.92% | 8.36% | 9.03% | 4.30% | 6.77% | 7.56% |\n\n- 现在考虑一个主动观点。\n  $$\n  \\mu_D^e-\\frac{1}{2}\\mu_C^e-\\frac{1}{2}\\mu_F^e=0.05.\n  $$"
+  },
+  {
+   "page": 68,
+   "md": "### 单一观点的编码及其对投资组合的影响\n\n- 考虑资产顺序 $[A,B,C,D,E,F,G]$。\n- 该观点编码为\n  $$\n  \\begin{aligned}\n  \\mathbf{P}&=\\begin{bmatrix}0&0&-0.5&1&0&-0.5&0\\end{bmatrix},\\\\\n  \\boldsymbol{q}&=\\begin{bmatrix}0.05\\end{bmatrix},\\qquad \\boldsymbol{\\Omega}=\\begin{bmatrix}0.2^2\\end{bmatrix}.\n  \\end{aligned}\n  $$\n- 相比资产 C 和 F，这一观点更看好资产 D。\n- 先计算无约束的风险资产权重，再进行归一化，使权重之和为 1。"
+  },
+  {
+   "page": 69,
+   "md": "[[FIG:76,227,524,820|市场均衡权重与 Black–Litterman 权重]]\n\n[[FIG:530,227,922,820|单一观点下的主动权重]]"
+  }
+ ]
+}

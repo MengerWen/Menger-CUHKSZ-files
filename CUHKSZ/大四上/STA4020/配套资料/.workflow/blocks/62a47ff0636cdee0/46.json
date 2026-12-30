@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 46,
+   "md": "## 6. 协方差估计与调整"
+  },
+  {
+   "page": 47,
+   "md": "### 偏差统计量\n\n- 偏差统计量是评估风险模型准确性的常用指标。它衡量预测风险值与实际风险值之间的差异。如果两者存在显著差异，就认为风险预测有偏，因此称为*偏差统计量*。\n- 资产 $i$ 的偏差统计量 $B_i$ 定义如下。\n\n  $$\n  B_i = \\sqrt{\\frac{1}{T-1}\\sum_{t=1}^{T}\\left(b_{i,t}-\\bar b_i\\right)^2},\\qquad b_{i,t}=\\frac{R^e_{i,t}}{\\sigma_{i,t}},\n  $$\n\n  其中，$\\sigma_{i,t}$ 是波动率预测值，$b_{i,t}$ 表示标准化收益率，$\\bar b_i$ 是 $b_{i,t}$ 的平均值。"
+  },
+  {
+   "page": 48,
+   "md": "- 如果*事前*风险估计值 $\\sigma_{i,t}$ 准确，那么标准化收益率 $b_{i,t}$ 的标准差应为 1。\n- 当 $T$ 较大时，$B_i$ 近似服从正态分布，其 95% 置信区间如下。\n\n  $$\n  B_i \\in \\left[1-\\sqrt{2/T},\\,1+\\sqrt{2/T}\\right].\n  $$\n- 如果 $B_i$ 落在这个范围之外，则表明事前风险估计值 $\\sigma_{i,t}$ 可能不准确。"
+  },
+  {
+   "page": 49,
+   "md": "### 股票与随机组合的偏差统计量\n\n[[FIG:188,200,804,804|股票与随机组合的偏差统计量]]\n\n- 来源：Menchero、Wang 和 Orr（2011）。"
+  },
+  {
+   "page": 50,
+   "md": "### 我们不会随机投资\n\n- 现实中，投资并非随机进行。投资者将股票组合起来，构建**最优投资组合**。\n- 股票协方差矩阵 $\\boldsymbol{\\Sigma}$ 是构建以下投资组合的关键输入。\n  - 最小方差组合\n  - 均值－方差有效组合\n- 这些投资组合依据不同的目标函数进行优化，但都依赖于对 $\\boldsymbol{\\Sigma}$ 的准确估计。\n\n<span style=\"display:inline-block;width:100%;text-align:center;border:1px solid\">***那么，这些优化组合的偏差统计量表现如何？***</span>"
+  },
+  {
+   "page": 51,
+   "md": "### 特征因子组合\n\n- 为了研究 $\\boldsymbol{\\Sigma}$ 对优化组合的影响，我们对样本协方差矩阵 $\\hat{\\boldsymbol{\\Sigma}}$ 进行特征分解。\n- 每个特征向量都是一个 $N\\times 1$ 向量，其中每个元素表示一只股票在该特征因子组合中的权重。\n- 以特征向量的各元素为权重，我们构建**特征因子组合**。\n- **样本方差较小的特征因子组合，偏差统计量往往大得多。**\n\n[[FIG:611,168,957,899|特征因子组合的偏差统计量]]"
+  },
+  {
+   "page": 52,
+   "md": "### 优化组合\n\n- 这些特征因子组合在实践中重要吗？确实重要！！\n- 特征因子在投资组合优化中起着重要作用。\n  - 例如，在各权重的平方和等于 1 的约束下，最小特征值对应的特征因子就是最小方差组合的解。\n- 因此，可以预期，由这些特征因子得到的优化组合的偏差统计量也会偏离 1.0。\n\n[[FIG:610,172,959,884|优化组合的偏差统计量]]"
+  },
+  {
+   "page": 53,
+   "md": "### 个股与因子的比较\n\n- 等一下！！！上面提到的所有证据都与**个股**的样本协方差矩阵有关。这与因子协方差矩阵有什么关系？\n- 假设股票的最优权重为 $\\boldsymbol{w}$。那么，该投资组合的方差为 $\\sigma_p^2=\\boldsymbol{w}^{\\top}\\hat{\\boldsymbol{\\Sigma}}\\boldsymbol{w}$。\n- 使用因子模型时，$\\sigma_p^2$ 的准确性在很大程度上取决于 $\\boldsymbol{w}^{\\top}\\boldsymbol{\\beta}\\hat{\\boldsymbol{\\Sigma}}_f\\boldsymbol{\\beta}^{\\top}\\boldsymbol{w}$。\n- 定义 $\\boldsymbol{w}_f=(\\boldsymbol{w}^{\\top}\\boldsymbol{\\beta})^{\\top}$，则 $\\sigma_p^2\\approx\\boldsymbol{w}_f^{\\top}\\hat{\\boldsymbol{\\Sigma}}_f\\boldsymbol{w}_f$。\n\n<span style=\"display:inline-block;border:1px solid\">**可以把关注点从最优股票组合的偏差统计量转向最优因子组合的偏差统计量。**</span>"
+  },
+  {
+   "page": 54,
+   "md": "### 由因子构成的特征因子组合\n\n- 与个股的情形一样，我们对样本**因子**协方差矩阵 $\\hat{\\boldsymbol{\\Sigma}}_f$ 进行特征分解，得到 $\\hat{\\boldsymbol{\\Sigma}}_f=\\mathbf{U}\\mathbf{D}\\mathbf{U}^{\\top}$，其中 $\\mathbf{U}$ 是特征向量矩阵，$\\mathbf{D}$ 是对角矩阵，其对角线上的元素为特征值。\n- 每个特征向量都是由这 $K$ 个因子构成的一个组合，称为**特征因子组合**。这些特征向量构成一组正交基。\n- 将这 $K$ 个因子视为资产时，任意一组权重 $\\boldsymbol{w}_f$ 都可以表示为这组正交基的线性组合。\n\n<span style=\"display:inline-block;border:1px solid\">**事前估计值 $\\boldsymbol{w}_f^{\\top}\\hat{\\boldsymbol{\\Sigma}}_f\\boldsymbol{w}_f$ 是否准确，取决于这 $K$ 个特征因子组合的事前方差估计是否准确。然而……**</span>"
+  },
+  {
+   "page": 55,
+   "md": "### 实证观察\n\n- 实证研究表明，例如对 USE4 模型的研究，这些特征因子组合的偏差统计量并不总是接近 1.0。\n- **特征因子组合的事前方差估计值越小，其事后偏差统计量就越高，且往往显著大于 1.0。**\n- 鉴于这些估计不准确，$\\boldsymbol{w}_f^{\\top}\\hat{\\boldsymbol{\\Sigma}}_f\\boldsymbol{w}_f$ 也不太可能准确。\n\n[[FIG:609,270,961,757|特征因子组合偏差统计量的实证结果]]"
+  },
+  {
+   "page": 56,
+   "md": "### USE4 优化因子组合的偏差统计量\n\n[[FIG:278,199,716,799|USE4 优化因子组合的偏差统计量]]\n\n- 来源：Menchero、Orr 和 Wang（2011）。"
+  },
+  {
+   "page": 57,
+   "md": "### 解决方法：特征因子调整\n\n<span style=\"display:inline-block;border:1px solid\">**特征因子调整法的核心是通过模拟纠正特征值（即特征因子的方差）的偏差。**</span>\n\n- 该方法将样本因子协方差矩阵 $\\hat{\\boldsymbol{\\Sigma}}_f$ 视为“总体”。\n- 通过模拟生成“样本”协方差矩阵，记为 $\\tilde{\\boldsymbol{\\Sigma}}_f$。特征因子协方差矩阵 $\\mathbf{D}$ 和 $\\tilde{\\mathbf{D}}$ 分别由 $\\hat{\\boldsymbol{\\Sigma}}_f$ 和 $\\tilde{\\boldsymbol{\\Sigma}}_f$ 得出。\n- $\\tilde{\\mathbf{D}}$ 与 $\\mathbf{D}$ 之间的偏差，近似于 $\\mathbf{D}$ 与真实但未知的特征因子协方差矩阵之间的偏差。\n- 利用这一偏差调整 $\\mathbf{D}$，随后重新计算 $\\hat{\\boldsymbol{\\Sigma}}_f$。这样可以改进对真实协方差矩阵 $\\boldsymbol{\\Sigma}_f$ 的估计。"
+  }
+ ]
+}

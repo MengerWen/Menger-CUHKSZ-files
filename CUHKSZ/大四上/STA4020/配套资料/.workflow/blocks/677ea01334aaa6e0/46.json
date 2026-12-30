@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 46,
+   "md": "### 理解 $\\mathbf{P}^{\\top}\\Omega^{-1}q$\n\n**步骤 1：计算 $\\Omega^{-1}q$**\n\n- **计算 $\\Omega^{-1}q$：**\n\n  $$\n  \\Omega^{-1}q = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix} \\times \\begin{bmatrix}0.02 \\\\ 0.03\\end{bmatrix} = \\begin{bmatrix}0.5 \\\\ 3.0\\end{bmatrix}\n  $$\n\n- **观察：**\n  - $\\Omega^{-1}$ 按各观点的精度对其预期超额收益率（$q$）进行缩放。\n  - 精度越高（不确定性越低）的观点，获得的权重越大。"
+  },
+  {
+   "page": 47,
+   "md": "- **计算 $\\Omega^{-1}q$：**\n\n  $$\n  \\Omega^{-1}q = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix} \\times \\begin{bmatrix}0.02 \\\\ 0.03\\end{bmatrix} = \\begin{bmatrix}0.5 \\\\ 3.0\\end{bmatrix}\n  $$\n\n- **观察：**\n  - $\\Omega^{-1}$ 按各观点的精度对其预期超额收益率（$q$）进行缩放。\n  - 精度越高（不确定性越低）的观点，获得的权重越大。\n\n**<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">$\\Omega^{-1}q$ 是经过精度调整的观点向量，突出了更有把握的观点。</span>**"
+  },
+  {
+   "page": 48,
+   "md": "**步骤 2：计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$**\n\n- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$：**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}q) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}0.5 \\\\ 3.0\\end{bmatrix} = \\begin{bmatrix}3.5 \\\\ -1.5 \\\\ -0.5 \\\\ -1.5\\end{bmatrix}\n  $$"
+  },
+  {
+   "page": 49,
+   "md": "- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$：**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}q) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}0.5 \\\\ 3.0\\end{bmatrix} = \\begin{bmatrix}3.5 \\\\ -1.5 \\\\ -0.5 \\\\ -1.5\\end{bmatrix}\n  $$\n\n- **观察：**\n  - $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$ 将经过精度调整的观点映射回资产空间。\n  - 结果反映了观点如何影响资产的预期超额收益率。\n  - 正值和负值体现了观点对资产的影响方向。"
+  },
+  {
+   "page": 50,
+   "md": "- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$：**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}q) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}0.5 \\\\ 3.0\\end{bmatrix} = \\begin{bmatrix}3.5 \\\\ -1.5 \\\\ -0.5 \\\\ -1.5\\end{bmatrix}\n  $$\n\n- **观察：**\n  - $\\mathbf{P}^{\\top}(\\Omega^{-1}q)$ 将经过精度调整的观点映射回资产空间。\n  - 结果反映了观点如何影响资产的预期超额收益率。\n  - 正值和负值体现了观点对资产的影响方向。\n\n**<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">$\\mathbf{P}^{\\top}\\Omega^{-1}q$ 量化了根据观点对资产预期超额收益率所作的精度加权调整。</span>**"
+  },
+  {
+   "page": 51,
+   "md": "### 理解 $\\mathbf{P}^{\\top}\\Omega^{-1}\\mathbf{P}$\n\n- **涉及的矩阵：**\n  - $K \\times N$ 矩阵 $\\mathbf{P}$ 将观点与资产联系起来（给出每条观点中的权重）。\n  - $K \\times K$ 矩阵 $\\Omega$ 是观点不确定性的协方差矩阵。\n  - $K \\times K$ 矩阵 $\\Omega^{-1}$ 是观点的精度矩阵（协方差矩阵的逆）。\n- **示例：**\n\n  $$\n  \\mathbf{P} = \\begin{bmatrix}1 & 0 & -1 & 0 \\\\ 1 & -0.5 & 0 & -0.5\\end{bmatrix},\\qquad \\Omega = \\begin{bmatrix}0.2^{2} & 0 \\\\ 0 & 0.1^{2}\\end{bmatrix},\\qquad \\Omega^{-1} = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix}\n  $$"
+  },
+  {
+   "page": 52,
+   "md": "**步骤 1：计算 $\\Omega^{-1}\\mathbf{P}$**\n\n- **计算 $\\Omega^{-1}\\mathbf{P}$**\n\n  $$\n  \\Omega^{-1}\\mathbf{P} = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix} \\times \\begin{bmatrix}1 & 0 & -1 & 0 \\\\ 1 & -0.5 & 0 & -0.5\\end{bmatrix} = \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix}\n  $$"
+  },
+  {
+   "page": 53,
+   "md": "- **计算 $\\Omega^{-1}\\mathbf{P}$**\n\n  $$\n  \\Omega^{-1}\\mathbf{P} = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix} \\times \\begin{bmatrix}1 & 0 & -1 & 0 \\\\ 1 & -0.5 & 0 & -0.5\\end{bmatrix} = \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix}\n  $$\n\n- **观察：**\n  - 负值源于 $\\mathbf{P}$ 中的负权重。\n  - 这些负值反映了某些观点对相应资产「相对不看好」。\n  - **关注数值大小（绝对值），无需关注符号。**"
+  },
+  {
+   "page": 54,
+   "md": "- **计算 $\\Omega^{-1}\\mathbf{P}$**\n\n  $$\n  \\Omega^{-1}\\mathbf{P} = \\begin{bmatrix}25 & 0 \\\\ 0 & 100\\end{bmatrix} \\times \\begin{bmatrix}1 & 0 & -1 & 0 \\\\ 1 & -0.5 & 0 & -0.5\\end{bmatrix} = \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix}\n  $$\n\n- **观察：**\n  - 负值源于 $\\mathbf{P}$ 中的负权重。\n  - 这些负值反映了某些观点对相应资产「相对不看好」。\n  - **关注数值大小（绝对值），无需关注符号。**\n\n**<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">$\\Omega^{-1}\\mathbf{P}$ 将观点的精度分配到各项资产。</span>**"
+  },
+  {
+   "page": 55,
+   "md": "**步骤 2：计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P})$**\n\n- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P})$**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P}) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix} = \\begin{bmatrix}125 & -50 & -25 & -50 \\\\ -50 & 25 & 0 & 25 \\\\ -25 & 0 & 25 & 0 \\\\ -50 & 25 & 0 & 25\\end{bmatrix}\n  $$"
+  },
+  {
+   "page": 56,
+   "md": "- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P})$**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P}) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix} = \\begin{bmatrix}125 & -50 & -25 & -50 \\\\ -50 & 25 & 0 & 25 \\\\ -25 & 0 & 25 & 0 \\\\ -50 & 25 & 0 & 25\\end{bmatrix}\n  $$\n\n- **观察：**\n  - 对角线元素表示汇总后的精度，体现了综合所有观点后对每项资产的最终信心水平。\n  - 非对角线元素反映资产之间的相互作用，由观点中的权重关系及精度的传递决定。"
+  },
+  {
+   "page": 57,
+   "md": "- **计算 $\\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P})$**\n\n  $$\n  \\mathbf{P}^{\\top}(\\Omega^{-1}\\mathbf{P}) = \\begin{bmatrix}1 & 1 \\\\ 0 & -0.5 \\\\ -1 & 0 \\\\ 0 & -0.5\\end{bmatrix} \\times \\begin{bmatrix}25 & 0 & -25 & 0 \\\\ 100 & -50 & 0 & -50\\end{bmatrix} = \\begin{bmatrix}125 & -50 & -25 & -50 \\\\ -50 & 25 & 0 & 25 \\\\ -25 & 0 & 25 & 0 \\\\ -50 & 25 & 0 & 25\\end{bmatrix}\n  $$\n\n- **观察：**\n  - 对角线元素表示汇总后的精度，体现了综合所有观点后对每项资产的最终信心水平。\n  - 非对角线元素反映资产之间的相互作用，由观点中的权重关系及精度的传递决定。\n\n**<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">$\\mathbf{P}^{\\top}\\Omega^{-1}\\mathbf{P}$ 根据观点量化每项资产的精度。</span>**"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "pages": [
+  {
+   "page": 7,
+   "md": "## 2. 主成分分析"
+  },
+  {
+   "page": 8,
+   "md": "### 因子模型回顾\n\n- 资产 $i$ 在时点 $t$ 的超额收益率可以用下列线性模型表示：\n\n  $$\n  R_{i,t}=\\boldsymbol{\\beta}_i^{\\top}\\boldsymbol{f}_t+e_{i,t},\n  $$\n\n  其中，$K\\times 1$ 向量 $\\boldsymbol{\\beta}_i$ 表示资产 $i$ 的因子载荷，$K\\times 1$ 向量 $\\boldsymbol{f}_t$ 表示时点 $t$ 的因子收益率，$e_{i,t}$ 是均值为零的特质误差，满足 $\\mathbb{E}[e\\mid\\boldsymbol{f}]=0$。\n- 对等式两边取协方差，得到：\n\n  $$\n  \\boldsymbol{\\Sigma}=\\boldsymbol{\\beta}\\boldsymbol{\\Sigma}_f\\boldsymbol{\\beta}^{\\top}+\\boldsymbol{\\Sigma}_e,\n  $$\n\n  其中，$\\boldsymbol{\\Sigma}$ 和 $\\boldsymbol{\\Sigma}_f$ 分别是资产收益率和因子收益率的协方差矩阵，$\\boldsymbol{\\Sigma}_e$ 是误差项的协方差矩阵。\n\n<span style=\"display:inline-block;border:1px solid\">因子模型的形式很简洁，其难点在于识别因子。识别因子主要有两种方法，两者都在文献中受到广泛关注。</span>"
+  },
+  {
+   "page": 9,
+   "md": "### 两种方法\n\n| 比较维度 | 可观测因子方法 | 潜在因子方法 |\n| --- | --- | --- |\n| 已知什么？ | 因子或因子载荷事先设定 | 因子和因子载荷均不可观测 |\n| 出发点 | 经济标签、特征或投资组合构建 | 资产收益率的协方差结构 |\n| 目标 | 构建具有经济解释的因子 | 从数据中提取主要的共同变动 |\n| 代表性方法 | 排序与回归 | 主成分分析 |\n\n<span style=\"display:inline-block;border:1px solid\">主成分分析通过识别并保留捕捉最多方差的主成分，简化数据结构，并有助于揭示驱动资产收益率的潜在风险因子。</span>"
+  },
+  {
+   "page": 10,
+   "md": "### 直观解释\n\n<span style=\"display:inline-block;border:1px solid\">主成分分析是一种有效的统计方法，通过将数据转换到**新的坐标系**中来揭示数据集的内在结构。这一变换凸显了数据变动最大的方向（主成分）。</span>\n\n- 应用主成分分析之前，必须将每个变量减去各自的均值，从而**将数据中心化**（即去均值）。\n- 主成分分析可以视为对数据进行**旋转变换**。它找出数据点相对于中心的方差最大的方向。\n- 这些主成分构成从收益率共同变动中提取的潜在统计因子。"
+  },
+  {
+   "page": 11,
+   "md": "[[FIG:98,200,486,864|未去均值时的第一主成分]]\n\n[[FIG:500,200,902,864|去均值后的第一主成分]]"
+  },
+  {
+   "page": 12,
+   "md": "### 数学推导\n\n- 设有 $N$ 项资产，$N\\times 1$ 随机向量 $\\boldsymbol{R}=[R_1,\\cdots,R_N]^{\\top}$ 表示这些资产在给定期间的收益率，$N\\times N$ 矩阵 $\\boldsymbol{\\Sigma}$ 表示协方差矩阵。\n- 我们希望找到这 $N$ 项资产的一个线性组合，\n\n  $$\n  f_1=\\boldsymbol{w}_1^{\\top}\\boldsymbol{R},\n  $$\n\n  使 $f_1$ 的方差最大。\n\n<span style=\"display:inline-block;border:1px solid\">构建出的 $f_1$ 有明确的解释。它可以看作由原来的 $N$ 项资产构成、权重为 $\\boldsymbol{w}_1$ 的投资组合，而这个投资组合被解释为一个因子。</span>\n\n- 我们总可以通过放大 $\\boldsymbol{w}_1$ 来改变 $\\operatorname{var}(f_1)$。因此，我们施加归一化约束 $\\boldsymbol{w}_1^{\\top}\\boldsymbol{w}_1=1$。"
+  },
+  {
+   "page": 13,
+   "md": "- 优化问题为：\n\n  $$\n  \\max_{\\boldsymbol{w}_1}\\quad \\boldsymbol{w}_1^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}_1\\qquad \\text{约束条件为}\\qquad \\boldsymbol{w}_1^{\\top}\\boldsymbol{w}_1=1.\n  $$\n\n- 拉格朗日函数为：\n\n  $$\n  \\mathcal{L}=\\boldsymbol{w}_1^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}_1-\\lambda_1\\left(\\boldsymbol{w}_1^{\\top}\\boldsymbol{w}_1-1\\right).\n  $$\n\n- 一阶条件为：\n\n  $$\n  \\boldsymbol{\\Sigma}\\boldsymbol{w}_1=\\lambda_1\\boldsymbol{w}_1.\n  $$\n\n<span style=\"display:inline-block;border:1px solid\">$\\boldsymbol{w}_1$ 是 $\\boldsymbol{\\Sigma}$ 的特征向量，$\\lambda_1$ 是对应的特征值。由于我们希望最大化 $\\operatorname{var}(f_1)$，所以 $\\boldsymbol{w}_1$ 取最大特征值对应的特征向量。此时，$f_1=\\boldsymbol{w}_1^{\\top}\\boldsymbol{R}$ 是方差最大的投资组合。</span>"
+  },
+  {
+   "page": 14,
+   "md": "### 主成分分析步骤\n\n1. $\\boldsymbol{R}$ 的第一主成分是线性组合\n\n  $$\n  f_1=\\boldsymbol{w}_1^{\\top}\\boldsymbol{R}\n  $$\n\n  它在满足 $\\boldsymbol{w}_1^{\\top}\\boldsymbol{w}_1=1$ 的条件下使 $\\operatorname{var}(f_1)$ 最大。\n2. $\\boldsymbol{R}$ 的第二主成分是线性组合\n\n  $$\n  f_2=\\boldsymbol{w}_2^{\\top}\\boldsymbol{R}\n  $$\n\n  它在满足 $\\boldsymbol{w}_2^{\\top}\\boldsymbol{w}_2=1$ 且 $\\boldsymbol{w}_2$ 与 $\\boldsymbol{w}_1$ 正交的条件下使 $\\operatorname{var}(f_2)$ 最大。\n3. $\\boldsymbol{R}$ 的第 $k$ 个主成分是线性组合\n\n  $$\n  f_k=\\boldsymbol{w}_k^{\\top}\\boldsymbol{R}\n  $$\n\n  它在满足 $\\boldsymbol{w}_k^{\\top}\\boldsymbol{w}_k=1$ 且 $\\boldsymbol{w}_k$ 与 $\\boldsymbol{w}_j$（$j=1,\\cdots,k-1$）正交的条件下使 $\\operatorname{var}(f_k)$ 最大。"
+  },
+  {
+   "page": 15,
+   "md": "### 因子载荷\n\n- 由于这些因子通过主成分分析得到，学术文献通常将它们称为主成分因子（PC 因子）或统计因子。\n- 对于因子 $k$，各资产的因子载荷 $\\boldsymbol{\\beta}_k=[\\beta_{1k},\\beta_{2k},\\cdots,\\beta_{Nk}]^{\\top}$ 等于 $\\boldsymbol{w}_k=[w_{1k},w_{2k},\\cdots,w_{Nk}]^{\\top}$。\n- 原因如下：\n\n  $$\n  \\beta_{ik}=\\frac{\\operatorname{cov}(R_i,f_k)}{\\operatorname{var}(f_k)}=\\frac{\\operatorname{cov}\\left(R_i,\\sum_j w_{jk}R_j\\right)}{\\lambda_k}=\\frac{\\sum_j w_{jk}\\operatorname{cov}(R_i,R_j)}{\\lambda_k}.\n  $$\n\n- 根据特征向量的定义：\n\n  $$\n  \\boldsymbol{\\Sigma}\\boldsymbol{w}_k=\\lambda_k\\boldsymbol{w}_k\\quad\\Rightarrow\\quad\\sum_j w_{jk}\\operatorname{cov}(R_i,R_j)=\\lambda_k w_{ik}.\n  $$\n\n  因此，\n\n  $$\n  \\beta_{ik}=\\frac{\\lambda_k w_{ik}}{\\lambda_k}=w_{ik},\\qquad i=1,\\cdots,N.\n  $$"
+  },
+  {
+   "page": 16,
+   "md": "### 样本外表现（KNS2020）\n\n[[FIG:105,200,472,874|(a) 原始的 50 个异象投资组合]]\n\n[[FIG:521,200,897,874|(b) 50 个异象投资组合的主成分]]"
+  },
+  {
+   "page": 17,
+   "md": "### 主成分分析的局限性\n\n- 如果因子收益率序列 $\\boldsymbol{f}$ 的均值非零，就可以用因子的平均收益率，即估计的因子风险溢价，进行资产定价。\n- 从主成分分析的出发点来看，构建这些因子时，我们只使用了原始数据相对于其均值的二阶中心矩信息，即方差，没有显式使用一阶矩信息。\n- 此外，我们仅根据资产收益率数据构建主成分因子，完全忽略了与收益率相关的其他信息，例如公司特征。\n\n<span style=\"display:inline-block;border:1px solid\">这些局限性促使人们发展出风险溢价主成分分析、带有经济目标的主成分分析和工具变量主成分分析（IPCA）等扩展方法。</span>"
+  }
+ ]
+}

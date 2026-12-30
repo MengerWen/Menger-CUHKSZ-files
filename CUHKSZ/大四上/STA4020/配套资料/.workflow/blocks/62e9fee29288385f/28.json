@@ -1,0 +1,28 @@
+{
+ "pages": [
+  {
+   "page": 28,
+   "md": "## 4. 样本协方差矩阵的三种表示"
+  },
+  {
+   "page": 29,
+   "md": "- 在潜在因子模型中，\n\n  $$\n  R_{i,t}=\\boldsymbol{\\beta}_i^{\\top}\\boldsymbol{f}_t+e_{i,t},\n  $$\n\n  收益率的共同变动由协方差结构概括。\n- 当因子不可观测时，PCA 从收益率的样本协方差矩阵中提取潜在统计因子。\n- 因此，样本协方差矩阵是传统 PCA 的核心实证对象。\n- 同一个矩阵可以写成几种等价的形式，每种表示都突出了 PCA 的一个不同方面。"
+  },
+  {
+   "page": 30,
+   "md": "### 表示一：外积\n\n- 设 $\\mathbf{R}$ 为 $T\\times N$ 的收益率矩阵，$\\bar{\\boldsymbol{R}}$ 为 $N\\times 1$ 的样本均值向量，$\\boldsymbol{R}_t$ 为时点 $t$ 的 $N\\times 1$ 收益率向量。\n- 样本协方差矩阵可以写成\n\n  $$\n  \\mathbf{S}=\\frac{1}{T}\\sum_{t=1}^{T}(\\boldsymbol{R}_t-\\bar{\\boldsymbol{R}})(\\boldsymbol{R}_t-\\bar{\\boldsymbol{R}})^{\\top}.\n  $$\n\n- 这是最直接的统计定义：每一期都贡献一个去均值收益率向量与自身的外积，样本协方差矩阵就是这些外积在各期的平均值。"
+  },
+  {
+   "page": 31,
+   "md": "### 表示二：格拉姆矩阵\n\n- 定义去均值的收益率矩阵\n\n  $$\n  \\tilde{\\mathbf{R}}=\\mathbf{R}-\\mathbf{1}_T\\bar{\\boldsymbol{R}}^{\\top},\n  $$\n\n  其中 $\\mathbf{1}_T$ 是 $T\\times 1$ 的全一向量。\n- 于是，样本协方差矩阵可以写成\n\n  $$\n  \\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}.\n  $$\n\n- 这种表示说明，$\\mathbf{S}$ 是中心化收益率矩阵的格拉姆矩阵。这种形式最直接地将 PCA 与特征分解、奇异值分解（SVD）和低秩近似联系起来。\n\n<span style=\"border:1px solid\">传统 PCA 可以看作对矩阵 $\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}$ 进行特征分解。</span>"
+  },
+  {
+   "page": 32,
+   "md": "### 表示三：二阶矩减去均值向量的外积\n\n- 展开\n\n  $$\n  \\tilde{\\mathbf{R}}=\\mathbf{R}-\\mathbf{1}_T\\bar{\\boldsymbol{R}}^{\\top}\n  $$\n\n  得到\n\n  $$\n  \\mathbf{S}=\\frac{1}{T}\\mathbf{R}^{\\top}\\mathbf{R}-\\bar{\\boldsymbol{R}}\\bar{\\boldsymbol{R}}^{\\top}.\n  $$\n\n- 这一分解将二阶矩项 $\\frac{1}{T}\\mathbf{R}^{\\top}\\mathbf{R}$ 与样本均值向量的外积 $\\bar{\\boldsymbol{R}}\\bar{\\boldsymbol{R}}^{\\top}$ 分开。\n- 这说明，传统 PCA 以二阶中心矩为基础，并不直接把平均收益率纳入估计目标。"
+  },
+  {
+   "page": 33,
+   "md": "### 这三种形式为何重要\n\n| 表示 | 侧重点 | 意义 |\n| --- | --- | --- |\n| $\\frac{1}{T}\\sum_{t=1}^{T}(\\boldsymbol{R}_t-\\bar{\\boldsymbol{R}})(\\boldsymbol{R}_t-\\bar{\\boldsymbol{R}})^{\\top}$ | 统计定义 | 说明样本协方差的含义 |\n| $\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}$ | 格拉姆矩阵／线性代数结构 | 将 PCA 与特征分解、SVD 和低秩近似联系起来 |\n| $\\frac{1}{T}\\mathbf{R}^{\\top}\\mathbf{R}-\\bar{\\boldsymbol{R}}\\bar{\\boldsymbol{R}}^{\\top}$ | 将二阶矩与一阶矩分开 | 为风险溢价 PCA（RP-PCA）和带有经济目标的 PCA 等扩展方法提供思路 |\n\n- 这三个公式在数学上等价，但它们提供了不同的视角，帮助理解传统 PCA 在做什么，以及后续方法在何处修改了所用的矩阵。"
+  }
+ ]
+}

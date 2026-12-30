@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 34,
+   "md": "## 5. 贝叶斯更新"
+  },
+  {
+   "page": 35,
+   "md": "### Black–Litterman 模型中的贝叶斯更新\n\n- 现在，我们有两个关于预期超额收益率的信息来源。\n  - 市场均衡先验。\n  - 一组投资者观点。\n- Black–Litterman 模型的核心任务是将这两个信息来源纳入一个统一的统计框架。\n- 这通过贝叶斯更新来实现。\n- 得到的预期超额收益率后验分布同时反映以下两方面。\n  - 来自市场均衡的先验基准。\n  - 根据不确定性加权的投资者观点。"
+  },
+  {
+   "page": 36,
+   "md": "### 先验与观点这两项要素\n\n- 先验分布为\n  $$\n  \\boldsymbol{\\mu}^{e} \\sim \\mathcal{N}(\\boldsymbol{\\pi},\\tau\\boldsymbol{\\Sigma}).\n  $$\n- 投资者观点表示为\n  $$\n  \\mathbf{P}\\boldsymbol{\\mu}^{e}=\\boldsymbol{q}+e,\\qquad e\\sim\\mathcal{N}(0,\\boldsymbol{\\Omega}).\n  $$\n- 等价地，给定 $\\boldsymbol{\\mu}^{e}$，观点向量满足\n  $$\n  \\boldsymbol{q}\\mid\\boldsymbol{\\mu}^{e}\\sim\\mathcal{N}(\\mathbf{P}\\boldsymbol{\\mu}^{e},\\boldsymbol{\\Omega}).\n  $$\n- 贝叶斯更新将这两个正态分布结合起来，得到 $\\boldsymbol{\\mu}^{e}$ 的后验分布。"
+  },
+  {
+   "page": 37,
+   "md": "### 似然函数\n\n- 从观点方程出发\n  $$\n  \\mathbf{P}\\boldsymbol{\\mu}^{e}=\\boldsymbol{q}+e.\n  $$\n- 移项得到\n  $$\n  e=\\mathbf{P}\\boldsymbol{\\mu}^{e}-\\boldsymbol{q}.\n  $$\n- 由于\n  $$\n  e\\sim\\mathcal{N}(0,\\boldsymbol{\\Omega}),\n  $$\n  给定 $\\boldsymbol{\\mu}^{e}$ 时观测到 $\\boldsymbol{q}$ 的似然为\n  $$\n  p(\\boldsymbol{q}\\mid\\boldsymbol{\\mu}^{e})\\propto\\exp\\left(-\\frac{1}{2}(\\mathbf{P}\\boldsymbol{\\mu}^{e}-\\boldsymbol{q})^{\\top}\\boldsymbol{\\Omega}^{-1}(\\mathbf{P}\\boldsymbol{\\mu}^{e}-\\boldsymbol{q})\\right).\n  $$"
+  },
+  {
+   "page": 38,
+   "md": "- 若某个 $\\boldsymbol{\\mu}^{e}$ 使 $\\mathbf{P}\\boldsymbol{\\mu}^{e}$ 接近所陈述的观点 $\\boldsymbol{q}$，它就有较高的似然。\n- 这个距离用观点的精度矩阵 $\\boldsymbol{\\Omega}^{-1}$ 来度量。\n- 因此，不确定性较小的观点对后验分布的影响更大。\n- 用贝叶斯术语来说，似然告诉我们哪些 $\\boldsymbol{\\mu}^{e}$ 的取值与投资者陈述的观点最相符。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">**$\\boldsymbol{\\Omega}$ 越小，对观点的信心就越强，因此后验分布也更趋近于 $\\boldsymbol{q}$。**</span>"
+  },
+  {
+   "page": 39,
+   "md": "### 预期超额收益率的后验分布\n\n- 将先验与似然结合，得到多元正态后验分布\n  $$\n  \\boldsymbol{\\mu}^{e}\\mid\\boldsymbol{q}\\sim\\mathcal{N}(\\boldsymbol{\\mu}^{e}_{\\mathrm{BL}},\\mathbf{M}),\n  $$\n  其中\n  $$\n  \\boldsymbol{\\mu}^{e}_{\\mathrm{BL}}=\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\\left((\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\\right),\n  $$\n  且\n  $$\n  \\mathbf{M}=\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}.\n  $$\n\n**我们来推导一下。**"
+  },
+  {
+   "page": 40,
+   "md": "### 为什么后验分布仍然是正态分布？\n\n- $\\boldsymbol{\\mu}^{e}$ 的先验分布是多元正态分布。\n- 观点误差也被建模为多元正态分布。\n- 由于观点方程关于 $\\boldsymbol{\\mu}^{e}$ 是线性的，似然也具有高斯形式。\n- 正态先验与高斯似然结合，得到正态后验分布。\n- 正是这种共轭性使 Black–Litterman 更新可以解析求解。"
+  },
+  {
+   "page": 41,
+   "md": "### 后验均值的直观理解\n\n- 后验均值为\n  $$\n  \\boldsymbol{\\mu}^{e}_{\\mathrm{BL}}=\\left((\\tau\\boldsymbol{\\Sigma})^{-1}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\mathbf{P}\\right)^{-1}\\left((\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}+\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\\right).\n  $$\n- 可以将它理解为以下两类信息**按精度加权的组合**。\n  - 先验信息。\n  - 来自投资者观点的信息。\n- 因此，Black–Litterman 模型并不直接用观点取代先验。\n- 它根据两者的相对精度进行权衡。"
+  },
+  {
+   "page": 42,
+   "md": "- **先验贡献**\n  $$\n  (\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}\n  $$\n  - 按精度调整的均衡先验。\n  - $\\tau$ 较小时，先验贡献更强。\n- **观点贡献**\n  $$\n  \\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}\n  $$\n  - 按精度调整的观点。\n  - $\\boldsymbol{\\Omega}$ 较小时，观点贡献更强。\n- 后验均值合并这两项贡献，再按总精度重新缩放。"
+  },
+  {
+   "page": 43,
+   "md": "### 理解 $(\\tau\\boldsymbol{\\Sigma})^{-1}$ 和 $(\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}$\n\n- $(\\tau\\boldsymbol{\\Sigma})^{-1}$\n  - 表示先验的精度，即协方差矩阵的逆。\n  - $\\tau$ 越小，对先验的信心越强。\n- $(\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}$\n  - 按精度调整的 $\\boldsymbol{\\mu}^{e}$ 的先验。\n  - 权衡先验信息及其不确定性。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.5em\">**$(\\tau\\boldsymbol{\\Sigma})^{-1}\\boldsymbol{\\pi}$ 决定先验（市场均衡）对 $\\boldsymbol{\\mu}^{e}$ 的后验均值有多大影响。**</span>"
+  },
+  {
+   "page": 44,
+   "md": "### 理解 $\\mathbf{P}^{\\top}\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}$ 的各个组成部分\n\n- **各组成部分**\n  - $K\\times N$ 矩阵 $\\mathbf{P}$ 将观点与资产联系起来，给出每个观点的权重。\n  - $K\\times K$ 矩阵 $\\boldsymbol{\\Omega}$ 是观点不确定性的协方差矩阵。\n  - $K\\times K$ 矩阵 $\\boldsymbol{\\Omega}^{-1}$ 表示观点的精度，即协方差矩阵的逆。\n  - $K\\times 1$ 向量 $\\boldsymbol{q}$ 给出各观点的预期超额收益率。\n- **示例**\n  $$\n  \\mathbf{P}=\\begin{bmatrix}1&0&-1&0\\\\1&-0.5&0&-0.5\\end{bmatrix},\\qquad\n  \\boldsymbol{\\Omega}^{-1}=\\begin{bmatrix}25&0\\\\0&100\\end{bmatrix},\\qquad\n  \\boldsymbol{q}=\\begin{bmatrix}0.02\\\\0.03\\end{bmatrix}\n  $$"
+  },
+  {
+   "page": 45,
+   "md": "第 1 步　计算 $\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}$\n\n- **计算 $\\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}$**\n  $$\n  \\boldsymbol{\\Omega}^{-1}\\boldsymbol{q}=\\begin{bmatrix}25&0\\\\0&100\\end{bmatrix}\\times\\begin{bmatrix}0.02\\\\0.03\\end{bmatrix}=\\begin{bmatrix}0.5\\\\3.0\\end{bmatrix}\n  $$"
+  }
+ ]
+}

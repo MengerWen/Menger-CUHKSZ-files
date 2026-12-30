@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 61,
+   "md": "### 算法\n\n1. 初始化：从初始状态 $\\boldsymbol{\\theta}_0$ 开始。\n2. 提议步骤：根据当前状态 $\\boldsymbol{\\theta}_t$，使用提议分布 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$ 提出一个新状态 $\\boldsymbol{\\theta}'$。"
+  },
+  {
+   "page": 62,
+   "md": "1. 初始化：从初始状态 $\\boldsymbol{\\theta}_0$ 开始。\n2. 提议步骤：根据当前状态 $\\boldsymbol{\\theta}_t$，使用提议分布 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$ 提出一个新状态 $\\boldsymbol{\\theta}'$。\n3. 接受步骤：计算接受概率 $\\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$。\n  $$\n  \\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)=\\min\\left(1,\\frac{\\pi(\\boldsymbol{\\theta}')Q(\\boldsymbol{\\theta}_t\\mid\\boldsymbol{\\theta}')}{\\pi(\\boldsymbol{\\theta}_t)Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)}\\right).\n  $$"
+  },
+  {
+   "page": 63,
+   "md": "1. 初始化：从初始状态 $\\boldsymbol{\\theta}_0$ 开始。\n2. 提议步骤：根据当前状态 $\\boldsymbol{\\theta}_t$，使用提议分布 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$ 提出一个新状态 $\\boldsymbol{\\theta}'$。\n3. 接受步骤：计算接受概率 $\\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$。\n  $$\n  \\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)=\\min\\left(1,\\frac{\\pi(\\boldsymbol{\\theta}')Q(\\boldsymbol{\\theta}_t\\mid\\boldsymbol{\\theta}')}{\\pi(\\boldsymbol{\\theta}_t)Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)}\\right).\n  $$\n4. 拒绝采样步骤：生成一个均匀随机数 $u\\sim U(0,1)$。若 $u\\leq\\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$，则接受新状态，否则保留当前状态。"
+  },
+  {
+   "page": 64,
+   "md": "1. 初始化：从初始状态 $\\boldsymbol{\\theta}_0$ 开始。\n2. 提议步骤：根据当前状态 $\\boldsymbol{\\theta}_t$，使用提议分布 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$ 提出一个新状态 $\\boldsymbol{\\theta}'$。\n3. 接受步骤：计算接受概率 $\\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$。\n  $$\n  \\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)=\\min\\left(1,\\frac{\\pi(\\boldsymbol{\\theta}')Q(\\boldsymbol{\\theta}_t\\mid\\boldsymbol{\\theta}')}{\\pi(\\boldsymbol{\\theta}_t)Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)}\\right).\n  $$\n4. 拒绝采样步骤：生成一个均匀随机数 $u\\sim U(0,1)$。若 $u\\leq\\alpha(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta}_t)$，则接受新状态，否则保留当前状态。\n5. 迭代：将步骤 2–4 重复多次，生成一个样本序列。"
+  },
+  {
+   "page": 65,
+   "md": "### 拒绝采样的重要性\n\n- 在 Metropolis–Hastings（MH）算法中，**拒绝采样**对于得到目标分布至关重要。\n- 仅根据提议分布 $Q$ 进行蒙特卡洛采样，无法得到目标分布。\n- 通过计算**接受概率**并进行拒绝采样，我们调整提议分布，得到满足**细致平衡条件**的新转移概率。\n- 这保证马尔可夫链收敛到目标分布。"
+  },
+  {
+   "page": 66,
+   "md": "### 示例：两状态马尔可夫链\n\n- **目标分布**：$\\pi(\\theta_1)=0.6$，$\\pi(\\theta_2)=0.4$。\n- **提议分布**：$Q(\\theta_1\\mid\\theta_2)=Q(\\theta_2\\mid\\theta_1)=0.5$。\n- 该提议分布对应的平稳分布为 $(0.5,0.5)$，与我们所希望的 $(0.6,0.4)$ 不同。\n- 由接受概率公式可得\n  $$\n  \\alpha(\\theta_2\\mid\\theta_1)=\\frac{2}{3},\\qquad\\alpha(\\theta_1\\mid\\theta_2)=1.\n  $$"
+  },
+  {
+   "page": 67,
+   "md": "### 结合 $Q$ 和 $\\alpha$\n\n- 回顾一下，正确的转移概率为 $\\tilde{Q}(\\theta_2\\mid\\theta_1)=Q(\\theta_2\\mid\\theta_1)\\alpha(\\theta_2\\mid\\theta_1)$ 和 $\\tilde{Q}(\\theta_1\\mid\\theta_2)=Q(\\theta_1\\mid\\theta_2)\\alpha(\\theta_1\\mid\\theta_2)$。\n\n<span style=\"border:1px solid;display:inline-block\">**在 MH 算法中，使用 $Q$ 抽取状态，再用 $\\alpha$ 接受或拒绝这些状态，实际上就是计算这两个概率的乘积，即 $Q(\\theta_2\\mid\\theta_1)\\times\\alpha(\\theta_2\\mid\\theta_1)$ 或 $Q(\\theta_1\\mid\\theta_2)\\times\\alpha(\\theta_1\\mid\\theta_2)$。**</span>\n\n- $Q$ 通过提议步骤实现。\n- $\\alpha$ 通过拒绝采样步骤实现，即生成 $u\\sim U(0,1)$，并检查是否满足 $u\\leq\\alpha$。"
+  },
+  {
+   "page": 68,
+   "md": "### 调整后的转移概率\n\n- 调整后，新的转移概率为\n  $$\n  Q(\\theta_2\\mid\\theta_1)\\alpha(\\theta_2\\mid\\theta_1)=\\frac{1}{3},\\qquad Q(\\theta_1\\mid\\theta_2)\\alpha(\\theta_1\\mid\\theta_2)=\\frac{1}{2}.\n  $$\n- 这些调整后的概率对目标分布满足细致平衡条件。\n  $$\n  \\frac{1}{3}\\times0.6=\\frac{1}{2}\\times0.4.\n  $$\n- 这保证马尔可夫链收敛到目标分布。"
+  },
+  {
+   "page": 69,
+   "md": "### 比较\n\n|  | 基本方法 | MCMC |\n| --- | --- | --- |\n| **目标** | 从复杂的目标分布 $f(x)$ 中生成样本 | 从复杂的目标分布 $\\pi(\\boldsymbol{\\theta})=p(\\boldsymbol{\\theta}\\mid x)$ 中生成样本 |\n| **提议分布** | 易于采样的简单分布 $g(x)$ | 依赖于当前状态 $\\boldsymbol{\\theta}$ 的提议分布 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta})$ |\n| **候选样本** | 从 $g(x)$ 生成的 $x^\\star$ | 从 $Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta})$ 生成的 $\\boldsymbol{\\theta}'$ |\n| **接受概率** | $\\alpha=\\frac{f(x^\\star)}{M\\cdot g(x^\\star)}$ | $\\alpha=\\min\\left(1,\\frac{\\pi(\\boldsymbol{\\theta}')Q(\\boldsymbol{\\theta}\\mid\\boldsymbol{\\theta}')}{\\pi(\\boldsymbol{\\theta})Q(\\boldsymbol{\\theta}'\\mid\\boldsymbol{\\theta})}\\right)$ |\n| **均匀随机变量** | $u\\sim U(0,1)$ | $u\\sim U(0,1)$ |"
+  },
+  {
+   "page": 70,
+   "md": "|  |  |  |\n| --- | --- | --- |\n| **接受条件** | 若 $u\\leq\\alpha$，则接受 $x^\\star$，否则拒绝 $x^\\star$ | 若 $u\\leq\\alpha$，则接受 $\\boldsymbol{\\theta}'$，否则停留在 $\\boldsymbol{\\theta}$ |\n| **目标分布** | $f(x)$：我们希望从中生成样本的分布 | $\\pi(\\boldsymbol{\\theta})$：贝叶斯统计中的后验分布 |\n| **样本独立性** | 每个样本 $x^\\star$ 都与先前的样本独立 | 每个样本 $\\boldsymbol{\\theta}'$ 都依赖于当前状态 $\\boldsymbol{\\theta}$ |\n| **迭代** | 生成候选样本，直到接受的样本达到所需数量 | 逐步迭代状态，形成一条收敛到目标分布的马尔可夫链 |\n| **探索机制** | 直接从提议分布采样 | 利用马尔可夫链探索目标分布的空间。这条链被设计为收敛到平稳分布 $\\pi(\\boldsymbol{\\theta})$ |"
+  },
+  {
+   "page": 71,
+   "md": "### 为什么无需计算边际似然也能使用 MCMC"
+  },
+  {
+   "page": 72,
+   "md": "### 一个重要问题\n\n- 我们还有一个问题需要解决。\n- 在贝叶斯推断中，后验分布为\n  $$\n  p(\\theta\\mid X)=\\frac{p(X\\mid\\theta)p(\\theta)}{\\int p(X\\mid\\theta)p(\\theta)d\\theta}.\n  $$\n- 但我们之所以需要 MCMC，往往正是因为分母难以计算。\n- 那么，在后验分布的显式形式未知时，Metropolis–Hastings 算法如何使用后验分布？\n\n<span style=\"border:1px solid;display:inline-block\">**答案：归一化常数在接受比中约掉了。**</span>"
+  }
+ ]
+}

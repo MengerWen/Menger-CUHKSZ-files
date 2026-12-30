@@ -1,0 +1,40 @@
+{
+ "pages": [
+  {
+   "page": 6,
+   "md": "## 2. 自助法的核心思想"
+  },
+  {
+   "page": 7,
+   "md": "### 为什么使用自助法？\n\n- 在实证金融中，我们经常需要估计一些统计量，而这些统计量的有限样本分布复杂或未知。\n- 例子包括投资组合的夏普比率、因子溢价、回归系数、样本外表现指标，以及模型选择之后构造的统计量。\n- 在这些情况下，通过解析方法得到的标准误或教科书中的大样本近似可能不可靠。\n- 自助法提供了一种实用的替代方法，利用样本数据本身近似刻画抽样不确定性。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.6em\">**核心思想**是，如果观测样本能反映总体的特征，那么从该样本中反复重抽样，就有助于近似估计量的抽样分布。</span>"
+  },
+  {
+   "page": 8,
+   "md": "### 自助法的起源与概念\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.6em\">**自助法是一种借助计算机度量统计估计准确性的方法（Efron 和 Tibshirani，1993）。**</span>\n\n- 自助法由布拉德利·埃弗龙于 1979 年提出，现已成为现代统计推断中最重要的工具之一。\n- 自助法通过**从数据本身重抽样**来估计抽样变异，无须依赖很强的分布假设。\n- 借助现代计算能力，即使面对复杂的估计量，自助法也易于实施。"
+  },
+  {
+   "page": 9,
+   "md": "<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.6em\">**“自助法”一词源于“拉起自己的靴袢，把自己提起来”这一习语，意思是靠自己的努力改善处境。**</span>\n\n- 统计学中的思路与此类似。我们只用手头的样本数据来了解估计量的不确定性。\n- 具体来说，自助法可避免对未知的总体分布作出很强的假设。\n- 核心问题既包括*估计值是多少？*，也包括*反复抽样时，这个估计值会有多大变化？*\n- 为了回答这个问题，自助法根据观测数据生成许多伪样本，并对每个伪样本重新计算统计量。"
+  },
+  {
+   "page": 10,
+   "md": "### 自助法的关键技术是**有放回**重抽样\n\n- 自助法的关键操作是**有放回重抽样**。\n- 我们反复从原始样本中抽取观测值，每次抽取后都把选中的观测值放回，以供后续抽取。\n- 因此，同一个观测值可能在一个自助样本中出现多次，原始样本中的某些观测值则可能一次也不出现。\n- 这与无放回抽样不同。无放回抽样只会打乱原始数据的顺序，无法正确再现抽样不确定性。\n\n```python\nimport numpy as np\n\n# original sample\noriginal_sample = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])\n\n# generate 5 bootstrap samples\nn_samples = 5\nbootstrap_samples = [np.random.choice(original_sample,\n    size=len(original_sample), replace=True) for _ in range(n_samples)]\n\n# print\nfor i, sample in enumerate(bootstrap_samples, 1):\n    print(f\"Bootstrap Sample {i}: {' '.join(map(str, sample))}\")\n```\n\n```text\nBootstrap Sample 1: 7 1 9 5 9 2 3 8 8 1\nBootstrap Sample 2: 9 9 3 6 8 3 9 9 5 2\nBootstrap Sample 3: 10 10 3 1 10 1 6 7 1 5\nBootstrap Sample 4: 4 8 2 5 8 9 10 1 10 8\nBootstrap Sample 5: 3 7 6 8 1 6 1 4 7 10\n```"
+  },
+  {
+   "page": 11,
+   "md": "### 经验自助法\n\n- 假设我们观测到从未知分布 $F$ 中抽取的 $n$ 个数据点 $x_1,x_2,\\cdots,x_n$。\n- 经验自助法用样本所确定的经验分布 $\\hat{F}$ 代替未知的总体分布 $F$。\n- 由此得到的自助样本与原始样本的**大小相同**。\n\n  $$\n  x_1^\\star,x_2^\\star,\\cdots,x_n^\\star.\n  $$\n- 对于根据原始样本计算的任何统计量 $v$，我们用同一公式在自助样本上计算其对应的自助统计量 $v^\\star$。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.6em\">用 $v^\\star$ 的自助分布近似 $v$ 的抽样分布。</span>"
+  },
+  {
+   "page": 12,
+   "md": "### 自助法原理\n\n- 自助法依赖两项近似。\n  - 经验分布 $\\hat{F}$ 能较好地近似真实分布 $F$。\n  - 从 $\\hat{F}$ 重抽样时统计量的表现，能够模拟从 $F$ 反复抽样时该统计量的表现。\n- 设 $u$ 为关注的真实总体量，$v$ 为它的样本估计量。\n- 核心思想是，可以用 **$v^\\star$ 围绕 $v$ 的变动**来近似 **$v$ 围绕 $u$ 的变动**。\n- 换句话说，自助法用可观测的 $v^\\star-v$ 的分布来近似不可观测的 $v-u$ 的分布。"
+  },
+  {
+   "page": 13,
+   "md": "[[FIG:69,300,930,725|自助法原理示意图]]"
+  },
+  {
+   "page": 14,
+   "md": "### 为什么重抽样所得的样本必须与原始样本大小相同？\n\n- 估计量的抽样变异取决于样本大小。\n- 如果原估计量 $v$ 是根据大小为 $n$ 的样本计算的，那么对应的自助统计量 $v^\\star$ 也应使用大小为 $n$ 的重抽样样本来计算。\n- 否则，重抽样得到的统计量会反映另一个估计问题的不确定性。\n- 这也解释了为什么重抽样必须**有放回**。如果采用无放回抽样并保持样本大小相同，得到的只是顺序不同的原始样本。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.2em 0.6em\">自助法推断的基本逻辑是**使用同一个估计量，保持样本大小相同，并重复多次**。</span>"
+  }
+ ]
+}

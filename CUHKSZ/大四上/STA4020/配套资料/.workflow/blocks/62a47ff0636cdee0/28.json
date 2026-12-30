@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 28,
+   "md": "## 5. 因子风险模型与 Barra 框架"
+  },
+  {
+   "page": 29,
+   "md": "### 动机\n\n- 使用因子模型的风险模型是主动投资管理的另一个关键组成部分。\n- 因子模型可以降低维度，便于计算股票的协方差矩阵：\n\n  $$\n  \\boldsymbol{\\Sigma}=\\beta\\boldsymbol{\\Sigma}_f\\beta^{\\top}+\\boldsymbol{\\Sigma}_e,\n  $$\n\n  其中，$N\\times K$ 矩阵 $\\beta=[\\beta_1,\\beta_2,\\cdots,\\beta_N]^{\\top}$ 是因子暴露矩阵，$N\\times N$ 矩阵 $\\boldsymbol{\\Sigma}$、$K\\times K$ 矩阵 $\\boldsymbol{\\Sigma}_f$ 和 $N\\times N$ 矩阵 $\\boldsymbol{\\Sigma}_e$ 分别是股票、因子和特质扰动的协方差矩阵。\n- Barra 因子模型能对 $\\boldsymbol{\\Sigma}$ 给出良好的*事前*估计。为此，我们需要先估计因子收益率，再利用因子收益率的时间序列估计因子协方差矩阵。"
+  },
+  {
+   "page": 30,
+   "md": "### 模型\n\n- 模型包含一个国家因子、$P$ 个行业因子（记为 $I_1,\\ldots,I_P$）以及 $Q$ 个风格因子（记为 $S_1,\\ldots,S_Q$）。令 $K=1+P+Q$，表示因子总数为 $K$：\n\n  $$\n  \\begin{aligned}\n  \\begin{bmatrix}R^e_{1,t}\\\\R^e_{2,t}\\\\\\vdots\\\\R^e_{N,t}\\end{bmatrix}\n  &=\\begin{bmatrix}1\\\\1\\\\\\vdots\\\\1\\end{bmatrix}f_{C,t}\n  +\\begin{bmatrix}\\beta^{I_1}_{1,t-1}\\\\\\beta^{I_1}_{2,t-1}\\\\\\vdots\\\\\\beta^{I_1}_{N,t-1}\\end{bmatrix}f_{I_1,t}\n  +\\cdots+\\begin{bmatrix}\\beta^{I_P}_{1,t-1}\\\\\\beta^{I_P}_{2,t-1}\\\\\\vdots\\\\\\beta^{I_P}_{N,t-1}\\end{bmatrix}f_{I_P,t}\\\\\n  &\\quad+\\begin{bmatrix}\\beta^{S_1}_{1,t-1}\\\\\\beta^{S_1}_{2,t-1}\\\\\\vdots\\\\\\beta^{S_1}_{N,t-1}\\end{bmatrix}f_{S_1,t}\n  +\\cdots+\\begin{bmatrix}\\beta^{S_Q}_{1,t-1}\\\\\\beta^{S_Q}_{2,t-1}\\\\\\vdots\\\\\\beta^{S_Q}_{N,t-1}\\end{bmatrix}f_{S_Q,t}\n  +\\begin{bmatrix}e_{1,t}\\\\e_{2,t}\\\\\\vdots\\\\e_{N,t}\\end{bmatrix}.\n  \\end{aligned}\n  $$\n\n- 在这个模型中，所有股票对国家因子的暴露均为 1（因为截距项充当国家因子）。"
+  },
+  {
+   "page": 31,
+   "md": "### 加权最小二乘法\n\n- 已知股票在 $t$ 时点的超额收益率及其在 $t-1$ 时点的因子暴露，使用**加权最小二乘法**（WLS）估计因子超额收益率。\n- **这种回归加权方式**反映了一项实证观察，即**股票的特质风险随公司市值增加而下降**：\n\n  $$\n  \\mathbf{W}=\\begin{bmatrix}\n  \\dfrac{\\sqrt{s_1}}{\\sum_{i=1}^{N}\\sqrt{s_i}} & 0 & \\cdots & 0\\\\\n  0 & \\dfrac{\\sqrt{s_2}}{\\sum_{i=1}^{N}\\sqrt{s_i}} & \\cdots & 0\\\\\n  \\vdots & \\vdots & \\ddots & \\vdots\\\\\n  0 & 0 & \\cdots & \\dfrac{\\sqrt{s_N}}{\\sum_{i=1}^{N}\\sqrt{s_i}}\n  \\end{bmatrix},\n  $$\n\n  其中，$s_i$ 是股票 $i$ 的市值。"
+  },
+  {
+   "page": 32,
+   "md": "### 因子暴露\n\n- **Barra 模型直接使用公司特征（经必要的归一化处理）作为因子暴露。**（例如，将一只股票在 $t-1$ 时点的 BM 值作为其原始因子暴露。）\n- 模型通过两个步骤将原始值标准化，即减去均值，再除以横截面标准差：\n  1. **模型假设市场组合对任一风格因子都应保持中性，即市场组合对所有风格因子的暴露均为零。**因此，对任一风格因子，这一步都要从原始因子暴露中减去按**市值加权**的因子暴露。去均值后，因子暴露满足：\n\n     $$\n     \\sum_{i=1}^{N}s_i\\beta^{S_q}_{i,t-1}=0,\\qquad q=1,\\ldots,Q.\n     $$\n\n  2. 将去均值后的数值进一步除以横截面标准差。"
+  },
+  {
+   "page": 33,
+   "md": "### 一个必要的约束\n\n- 模型中，**国家因子与 $P$ 个行业因子之间存在多重共线性**。国家因子的暴露向量可以表示为各行业因子暴露向量的线性组合。\n- 对行业因子收益率施加如下约束：\n\n  $$\n  s_{I_1}f_{I_1,t}+s_{I_2}f_{I_2,t}+\\cdots+s_{I_P}f_{I_P,t}=0,\n  $$\n\n  其中，$s_{I_p}$ 表示属于行业 $I_p$ 的股票按市值加权后的总和。\n- **这一约束确保行业因子收益率的加权和为零。**其直观含义是，我们希望行业因子的变动只反映各行业相对于整体市场的表现。"
+  },
+  {
+   "page": 34,
+   "md": "### 国家因子\n\n- 横截面回归模型中的截距项充当国家因子。**国家因子组合近似等于按市值加权的市场组合。**\n- 对于市场组合的超额收益率 $R^e_{M,t}$（我们来推导一下）：\n\n  $$\n  \\begin{aligned}\n  R^e_{M,t}&=f_{C,t}+\\sum_{p=1}^{P}\\beta^{I_p}_{M,t-1}f_{I_pt}+\\sum_{q=1}^{Q}\\beta^{S_q}_{M,t-1}f_{S_q,t}+e_{M,t}\\\\\n  &=f_{C,t}+0+0+\\sum_{i=1}^{N}s_ie_{i,t}\\\\\n  &\\approx f_{C,t}.\n  \\end{aligned}\n  $$\n\n- $\\sum_{i=1}^{N}s_ie_{i,t}$ 项表示所有股票特质收益率的加权平均值，因此其值近似为零。这一推导表明 $R^e_{M,t}\\approx f_{C,t}$。"
+  },
+  {
+   "page": 35,
+   "md": "### 模型求解\n\n- 用矩阵形式表示模型（为简便起见，省去时间下标）：\n\n  $$\n  \\underbrace{\\boldsymbol{R}^e}_{N\\times 1}=\\underbrace{\\beta}_{N\\times K}\\underbrace{\\boldsymbol{f}}_{K\\times 1}+\\underbrace{\\boldsymbol{e}}_{N\\times 1}.\n  $$\n\n- $\\beta$ 是 $N\\times K$ 的因子暴露矩阵：\n\n  $$\n  \\beta=\\begin{bmatrix}\n  1 & \\beta^{I_1}_{1} & \\cdots & \\beta^{I_P}_{1} & \\beta^{S_1}_{1} & \\cdots & \\beta^{S_Q}_{1}\\\\\n  1 & \\beta^{I_1}_{2} & \\cdots & \\beta^{I_P}_{2} & \\beta^{S_1}_{2} & \\cdots & \\beta^{S_Q}_{2}\\\\\n  \\vdots & \\vdots & \\ddots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n  1 & \\beta^{I_1}_{N} & \\cdots & \\beta^{I_P}_{N} & \\beta^{S_1}_{N} & \\cdots & \\beta^{S_Q}_{N}\n  \\end{bmatrix}.\n  $$"
+  },
+  {
+   "page": 36,
+   "md": "- 为了纳入行业因子收益率的约束，我们构造约束矩阵 $\\mathbf{C}$。由于只有一个约束，$K$ 个因子收益率之间的关系可以表示如下：\n\n  $$\n  \\begin{bmatrix}\n  f_C\\\\f_{I_1}\\\\\\vdots\\\\f_{I_P}\\\\f_{S_1}\\\\\\vdots\\\\f_{S_Q}\n  \\end{bmatrix}\n  =\\begin{bmatrix}\n  1 & 0 & 0 & \\cdots & 0 & 0 & \\cdots & 0\\\\\n  0 & 1 & 0 & \\cdots & 0 & 0 & \\cdots & 0\\\\\n  \\vdots & \\vdots & \\vdots & \\ddots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n  0 & -\\frac{s_{I_1}}{s_{I_P}} & -\\frac{s_{I_2}}{s_{I_P}} & \\cdots & -\\frac{s_{I_{P-1}}}{s_{I_P}} & 0 & \\cdots & 0\\\\\n  0 & 0 & 0 & \\cdots & 0 & 1 & \\cdots & 0\\\\\n  \\vdots & \\vdots & \\vdots & \\ddots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n  0 & 0 & 0 & \\cdots & 0 & 0 & \\cdots & 1\n  \\end{bmatrix}\n  \\begin{bmatrix}\n  f_C\\\\f_{I_1}\\\\\\vdots\\\\f_{I_{P-1}}\\\\f_{S_1}\\\\\\vdots\\\\f_{S_Q}\n  \\end{bmatrix}.\n  $$\n\n- 等式右侧的矩阵是约束矩阵 $\\mathbf{C}$。由于 $K$ 个因子收益率之间有一个约束，所以它是一个 $K\\times(K-1)$ 矩阵。我选择将 $f_{I_P}$ 表示为其他行业收益率的线性组合。（但你也可以选择任何其他行业。）"
+  },
+  {
+   "page": 37,
+   "md": "- 得到 $\\mathbf{W}$ 和 $\\mathbf{C}$ 后，WLS 估计量为：\n\n  $$\n  \\boldsymbol{f}=\\mathbf{C}\\left(\\mathbf{C}^{\\top}\\beta^{\\top}\\mathbf{W}\\beta\\mathbf{C}\\right)^{-1}\\mathbf{C}^{\\top}\\beta^{\\top}\\mathbf{W}\\boldsymbol{R}^{e}.\n  $$\n\n- 定义一个 $K\\times N$ 矩阵 $\\boldsymbol{\\Omega}$：\n\n  $$\n  \\boldsymbol{\\Omega}=\\mathbf{C}\\left(\\mathbf{C}^{\\top}\\beta^{\\top}\\mathbf{W}\\beta\\mathbf{C}\\right)^{-1}\\mathbf{C}^{\\top}\\beta^{\\top}\\mathbf{W}.\n  $$\n\n- 由此直接得到 $\\boldsymbol{f}=\\boldsymbol{\\Omega}\\boldsymbol{R}^{e}$。这意味着 $\\boldsymbol{\\Omega}$ 表示全部 $K$ 个因子的因子组合：$\\boldsymbol{\\Omega}$ 的第 $k$ 行对应因子 $k$ 的纯因子组合中所有股票的权重。换言之，每个因子在 $t$ 时点的收益率为：\n\n  $$\n  f_{k,t}=\\sum_{i=1}^{N}\\omega_{k,i}R^e_{i,t},\\qquad k=1,\\cdots,K,\n  $$\n\n  其中，$\\omega_{k,i}$ 是矩阵 $\\boldsymbol{\\Omega}$ 的第 $(k,i)$ 个元素。"
+  },
+  {
+   "page": 38,
+   "md": "### 纯因子组合\n\n- 将 $\\boldsymbol{\\Omega}$ 与股票因子暴露矩阵 $\\beta$ 相乘，得到一个新矩阵 $\\boldsymbol{\\Omega}\\beta$。\n- 由于 $\\boldsymbol{\\Omega}$ 是 $K\\times N$ 矩阵，$\\beta$ 是 $N\\times K$ 矩阵，因此 $\\boldsymbol{\\Omega}\\beta$ 是 $K\\times K$ 矩阵，其中**第 $k$ 行表示因子 $k$ 的纯因子组合对全部 $K$ 个因子的暴露**。\n- 假设 $K$ 个因子依次按国家因子、$P$ 个行业因子和 $Q$ 个风格因子的顺序排列，则有：\n\n  $$\n  \\boldsymbol{\\Omega}\\beta=\\begin{bmatrix}\n  \\mathbf{D}_{(1+P)\\times(1+P)} & \\mathbf{0}_{(1+P)\\times Q}\\\\\n  \\mathbf{0}_{Q\\times(1+P)} & \\mathbf{I}_{Q\\times Q}\n  \\end{bmatrix},\n  $$\n\n  其中，各子矩阵的下标表示其维度。"
+  },
+  {
+   "page": 39,
+   "md": "### 纯因子组合——风格因子\n\n$$\n\\boldsymbol{\\Omega}\\beta=\\begin{bmatrix}\n\\mathbf{D}_{(1+P)\\times(1+P)} & \\mathbf{0}_{(1+P)\\times Q}\\\\\n\\mathbf{0}_{Q\\times(1+P)} & \\mathbf{I}_{Q\\times Q}\n\\end{bmatrix},\n$$\n\n- 右上角的 $\\mathbf{0}_{(1+P)\\times Q}$ 表示，国家因子和 $P$ 个行业因子的纯因子组合对全部 $Q$ 个风格因子的暴露均为零。\n- 左下角的 $\\mathbf{0}_{Q\\times(1+P)}$ 表示，$Q$ 个风格因子的纯因子组合对国家因子和行业因子的暴露均为零。\n- 右下角的 $\\mathbf{I}_{Q\\times Q}$ 表示，每个风格因子的纯因子组合对该风格因子的暴露为 1，对其他所有风格因子的暴露均为零。"
+  }
+ ]
+}

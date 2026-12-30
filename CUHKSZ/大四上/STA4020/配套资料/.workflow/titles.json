@@ -1,0 +1,37 @@
+{
+ "Slides": [
+  "课程导论",
+  "投资组合优化",
+  "估计误差与稳健性",
+  "预期收益率建模 I",
+  "预期收益率建模 II",
+  "预期收益率建模 III",
+  "预期收益率建模 IV",
+  "风险建模 I",
+  "风险建模 II",
+  "风险建模 III",
+  "投资组合构建 I",
+  "投资组合构建 II",
+  "投资组合构建 III",
+  "投资组合构建 IV"
+ ],
+ "Notes": {
+  "Asset Pricing and Factor Models": "L04 资产定价与因子模型",
+  "Financial Econometrics": "L03 金融计量经济学",
+  "Financial Time Series Analysis": "L08 金融时间序列分析",
+  "Latent Factor Models": "L05 潜在因子模型",
+  "Markov Chain Monte Carlo": "L12 马尔可夫链蒙特卡洛",
+  "Maximum Likelihood Estimation": "L08 极大似然估计",
+  "Portfolio Construction": "L10、L11、L13 投资组合构建",
+  "Risk Modeling I": "L07 风险建模 I",
+  "Risk Modeling II": "L07、L09 风险建模 II"
+ },
+ "Paper": {
+  "Piotroski-So-2012_paper.pdf": "PS02 价值股与魅力股策略中的预期误差（Piotroski 与 So，2012）"
+ },
+ "Assignment": {
+  "1": "投资组合优化与估计误差",
+  "2": "特征、投资组合排序与预期收益率",
+  "3": "风险建模与最小方差组合"
+ }
+}

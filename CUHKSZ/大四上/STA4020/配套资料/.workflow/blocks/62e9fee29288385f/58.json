@@ -1,0 +1,32 @@
+{
+ "pages": [
+  {
+   "page": 58,
+   "md": "## 8. 从潜在因子到选股"
+  },
+  {
+   "page": 59,
+   "md": "- 在大多数实证应用中，估计潜在因子并非最终目标。\n- 投资者最终需要的是**个股层面的信号**，以便对单个资产进行排序、筛选或赋予权重。\n- 为此还需多做一步，将估计得到的因子结构转化为预期收益率或与投资组合相关的敞口。\n- 有两种自然的做法。\n  - 使用因子隐含的预期收益率。\n  - 使用个股对由潜在因子构成的有效组合的敞口。"
+  },
+  {
+   "page": 60,
+   "md": "### 方法一：因子隐含的预期收益率\n\n- 用潜在因子选股的一种直接做法，是将其转化为对个股预期收益率的预测。\n- 在因子模型下，\n  $$\n  \\mathbb{E}_t[R_{i,t+1}]=\\beta_{i,t}^{\\top}\\mathbb{E}_t[\\boldsymbol{f}_{t+1}],\n  $$\n  因此，一个自然的排序信号是\n  $$\n  \\hat{\\mu}_{i,t+1}=\\hat{\\beta}_{i,t}^{\\top}\\hat{\\boldsymbol{\\mu}}_{f,t},\n  $$\n  其中，$\\hat{\\boldsymbol{\\mu}}_{f,t}$ 是对因子风险溢价的预测。\n- 随后，可以提高因子隐含预期收益率较高的股票的权重，或将这些股票选入多空组合。"
+  },
+  {
+   "page": 61,
+   "md": "- 选股信号取决于因子敞口是固定的还是随时间变化的。\n- **静态模型**\n  $$\n  \\hat{\\mu}_{i,t+1}=\\hat{\\beta}_i^{\\top}\\hat{\\boldsymbol{\\mu}}_{f,t}.\n  $$\n  在这里，横截面差异主要来自固定的因子载荷，因子风险溢价通常用较长的时间窗口或历史均值来估计。\n- **动态模型**\n  $$\n  \\hat{\\mu}_{i,t+1}=\\hat{\\beta}_{i,t}^{\\top}\\hat{\\boldsymbol{\\mu}}_{f,t}.\n  $$\n  此时，排序还取决于使因子敞口随时间变化的当前公司特征或状态变量。\n- 因此，静态模型给出的排序相对稳定，而动态模型给出的选股信号取决于当前条件，并随时间变化。"
+  },
+  {
+   "page": 62,
+   "md": "### 方法二：由潜在因子构成的定价组合\n\n- 第二种做法是将潜在因子空间压缩为一个定价组合。\n- 设潜在因子的均值为 $\\boldsymbol{\\mu}_f$，协方差矩阵为 $\\boldsymbol{\\Sigma}_f$。因子空间中的均值－方差有效组合满足\n  $$\n  \\boldsymbol{w}_f^{\\star}\\propto\\boldsymbol{\\Sigma}_f^{-1}\\boldsymbol{\\mu}_f.\n  $$\n- 由此可定义有效潜在因子组合的收益率\n  $$\n  R_t^{\\star}=(\\boldsymbol{w}_f^{\\star})^{\\top}\\boldsymbol{f}_t.\n  $$\n- 这样，选股问题就简化为衡量每只股票对这一定价组合的敞口。"
+  },
+  {
+   "page": 63,
+   "md": "- 构建有效潜在因子组合后，可以用该组合的收益率 $R_t^{\\star}$ 对每只股票的收益率做回归。\n  $$\n  R_{i,t}=\\alpha_i+\\beta_i^{\\star}R_t^{\\star}+e_{i,t}.\n  $$\n- 这种形式与资本资产定价模型（CAPM）类似，其中的市场组合由估计得到的潜在因子所张成的定价组合替代。\n- 估计得到的系数 $\\beta_i^{\\star}$ 概括了股票 $i$ 对有效潜在因子组合的敞口大小。\n- 随后，可以按 $\\beta_i^{\\star}$ 对股票排序，得到基于潜在因子结构的单指数选股规则。"
+  },
+  {
+   "page": 64,
+   "md": "### 两种方法的联系\n\n- 这两种选股规则密切相关。\n- 在潜在因子模型下，\n  $$\n  R_{i,t}=\\beta_i^{\\top}\\boldsymbol{f}_t+e_{i,t},\n  $$\n  且有\n  $$\n  \\boldsymbol{w}_f^{\\star}\\propto\\boldsymbol{\\Sigma}_f^{-1}\\boldsymbol{\\mu}_f,\n  $$\n  因此得到\n  $$\n  \\begin{aligned}\n  \\operatorname{Cov}(R_{i,t},R_t^{\\star})\n    &=\\operatorname{Cov}\\left(\\beta_i^{\\top}\\boldsymbol{f}_t+e_{i,t},(\\boldsymbol{w}_f^{\\star})^{\\top}\\boldsymbol{f}_t\\right)\\\\\n    &=\\operatorname{Cov}\\left(\\beta_i^{\\top}\\boldsymbol{f}_t,(\\boldsymbol{w}_f^{\\star})^{\\top}\\boldsymbol{f}_t\\right)\\\\\n    &=\\beta_i^{\\top}\\boldsymbol{\\Sigma}_f\\boldsymbol{w}_f^{\\star}\\propto\\beta_i^{\\top}\\boldsymbol{\\mu}_f.\n  \\end{aligned}\n  $$\n- 因此，按照股票相对于有效潜在因子组合的贝塔系数排序，是对因子隐含的预期收益率信号做一维投影。"
+  }
+ ]
+}

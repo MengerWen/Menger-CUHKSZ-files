@@ -1,0 +1,44 @@
+{
+ "pages": [
+  {
+   "page": 18,
+   "md": "## 3. 最佳低秩近似"
+  },
+  {
+   "page": 19,
+   "md": "### 降维\n\n- 主成分分析（PCA）旨在仅用少数几个主成分，尽可能多地解释原始数据的变异。实际应用中，我们通常只保留前 $K$ 个主成分。\n- 这给出了中心化收益率矩阵的一个低秩近似：\n\n  $$\n  \\tilde{\\mathbf{R}} = \\tilde{\\mathbf{F}}_K\\boldsymbol{\\Lambda}_K^{\\top} + \\mathbf{E},\n  $$\n\n  其中，$\\tilde{\\mathbf{R}}$ 是 $T\\times N$ 的中心化收益率矩阵，$\\boldsymbol{\\Lambda}_K$ 是由前 $K$ 个因子载荷向量组成的 $N\\times K$ 矩阵，$\\tilde{\\mathbf{F}}_K = \\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}_K$ 是由因子实现值组成的 $T\\times K$ 矩阵，$\\mathbf{E}$ 是近似误差。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.25em\">PCA 用 $K$ 维潜在因子表示取代原先直接用全部 $N$ 项资产表示的高维收益率空间，其中通常有 $K\\ll N$。</span>"
+  },
+  {
+   "page": 20,
+   "md": "### 将 PCA 视为回归问题\n\n- 将 $\\tilde{\\mathbf{R}} = \\tilde{\\mathbf{F}}_K\\boldsymbol{\\Lambda}_K^{\\top} + \\mathbf{E}$ 视为矩阵形式的线性回归模型。\n- 给定因子载荷矩阵 $\\boldsymbol{\\Lambda}_K$，通过最小化重构误差求出因子实现值：\n\n  $$\n  \\min_{\\tilde{\\mathbf{F}}_K}\\lVert\\mathbf{E}\\rVert_F^2 = \\min_{\\tilde{\\mathbf{F}}_K}\\left\\lVert\\tilde{\\mathbf{R}} - \\tilde{\\mathbf{F}}_K\\boldsymbol{\\Lambda}_K^{\\top}\\right\\rVert_F^2.\n  $$\n\n- 最小二乘解为\n\n  $$\n  \\tilde{\\mathbf{F}}_K = \\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}_K\\left(\\boldsymbol{\\Lambda}_K^{\\top}\\boldsymbol{\\Lambda}_K\\right)^{-1}.\n  $$\n\n  当 $\\boldsymbol{\\Lambda}_K$ 的各列为标准正交向量时，上式简化为\n\n  $$\n  \\tilde{\\mathbf{F}}_K = \\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}_K.\n  $$"
+  },
+  {
+   "page": 21,
+   "md": "- 在中心化收益率矩阵的所有秩为 $K$ 的近似中，PCA 给出的近似使残差矩阵的 Frobenius 范数最小：\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda}_K,\\tilde{\\mathbf{F}}_K}\\left\\lVert\\tilde{\\mathbf{R}} - \\tilde{\\mathbf{F}}_K\\boldsymbol{\\Lambda}_K^{\\top}\\right\\rVert_F^2.\n  $$\n\n- 当选取样本协方差矩阵的前 $K$ 个特征向量作为 $\\boldsymbol{\\Lambda}_K$ 的各列时，拟合矩阵\n\n  $$\n  \\hat{\\mathbf{R}}_K = \\tilde{\\mathbf{F}}_K\\boldsymbol{\\Lambda}_K^{\\top}\n  $$\n\n  就是 $\\tilde{\\mathbf{R}}$ 的最佳秩 $K$ 近似。\n\n<span style=\"display:inline-block;border:1px solid;padding:0.25em\">**这是一个基本结果。PCA 既是一种方差最大化方法，也是矩阵近似问题的最小二乘解。**</span>"
+  },
+  {
+   "page": 22,
+   "md": "### PCA 与交替最小二乘法\n\n<span style=\"display:inline-block;border:1px solid;padding:0.25em\">交替最小二乘法（ALS）是一种求解矩阵最小二乘问题的迭代优化方法。在 PCA 中，可以用它反复更新因子载荷矩阵 $\\boldsymbol{\\Lambda}_K$ 和因子矩阵 $\\tilde{\\mathbf{F}}_K$，直至收敛。</span>\n\n- 初始化 $\\boldsymbol{\\Lambda}_K$ 和 $\\tilde{\\mathbf{F}}_K$。\n- 用最小二乘法交替更新这两个矩阵：\n  - 固定 $\\boldsymbol{\\Lambda}_K$，求解 $\\tilde{\\mathbf{F}}_K$。\n  - 固定 $\\tilde{\\mathbf{F}}_K$，求解 $\\boldsymbol{\\Lambda}_K$。\n- 如果算法收敛到全局最优解，所得解就与 PCA 的低秩近似一致。"
+  },
+  {
+   "page": 23,
+   "md": "### 问题 1：正交化\n\n- 给定 $\\tilde{\\mathbf{F}}_K$，因子载荷矩阵的最小二乘更新为\n\n  $$\n  \\boldsymbol{\\Lambda}_K^{LS} = \\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{F}}_K^{LS}\\left[\\left(\\tilde{\\mathbf{F}}_K^{LS}\\right)^{\\top}\\tilde{\\mathbf{F}}_K^{LS}\\right]^{-1}.\n  $$\n\n- 但这一步更新无法保证 $\\boldsymbol{\\Lambda}_K^{LS}$ 的各列相互正交。\n- 一个自然的做法是在每次更新后加入一步正交化，使 $\\boldsymbol{\\Lambda}_K^{LS}$ 的各列构成同一列空间的一组正交基。"
+  },
+  {
+   "page": 24,
+   "md": "### 问题 2：旋转\n\n- 将 $\\boldsymbol{\\Lambda}_K^{LS}$ 正交化后，因子矩阵的最小二乘更新为\n\n  $$\n  \\tilde{\\mathbf{F}}_K^{LS} = \\tilde{\\mathbf{R}}\\boldsymbol{\\Lambda}_K^{LS}\\left[\\left(\\boldsymbol{\\Lambda}_K^{LS}\\right)^{\\top}\\boldsymbol{\\Lambda}_K^{LS}\\right]^{-1}.\n  $$\n\n- 这一步更新无法保证 $\\tilde{\\mathbf{F}}_K^{LS}$ 的协方差矩阵是对角矩阵，也无法保证对角元素从大到小排列。\n- 原因在于旋转不变性：\n\n  $$\n  \\left(\\tilde{\\mathbf{F}}_K^{LS}\\mathbf{Q}\\right)\\left(\\boldsymbol{\\Lambda}_K^{LS}\\mathbf{Q}\\right)^{\\top} = \\tilde{\\mathbf{F}}_K^{LS}\\mathbf{Q}\\mathbf{Q}^{\\top}\\left(\\boldsymbol{\\Lambda}_K^{LS}\\right)^{\\top} = \\tilde{\\mathbf{F}}_K^{LS}\\left(\\boldsymbol{\\Lambda}_K^{LS}\\right)^{\\top}\n  $$\n\n  对任意正交矩阵 $\\mathbf{Q}$ 都成立。\n- 因此，要使因子符合标准 PCA 的归一化和排序要求，还需要加入一步旋转。"
+  },
+  {
+   "page": 25,
+   "md": "### 示例\n\n[[FIG:145,213,851,838|因子载荷误差和因子误差随迭代次数的变化]]"
+  },
+  {
+   "page": 26,
+   "md": "[[FIG:260,167,722,902|直接 PCA 与迭代法的数值结果]]"
+  },
+  {
+   "page": 27,
+   "md": "### 为什么？\n\n- 在某些情形下，ALS 更有吸引力，甚至是必要的。\n- 近年来，PCA 方法的发展带来了一些没有解析解的改进方法，因此需要采用 ALS 之类的迭代方法。一个值得注意的例子是 Kelly、Pruitt 和 Su（2019）提出的工具变量主成分分析（IPCA）方法：\n  - 给定 $\\boldsymbol{\\Gamma}$ 的估计值，有 $\\boldsymbol{f}_{t+1} = \\left(\\boldsymbol{\\Gamma}^{\\top}\\mathbf{Z}_t^{\\top}\\mathbf{Z}_t\\boldsymbol{\\Gamma}\\right)^{-1}\\boldsymbol{\\Gamma}^{\\top}\\mathbf{Z}_t^{\\top}\\boldsymbol{r}_{t+1}$。\n  - 给定序列 $\\{\\boldsymbol{f}_t\\}$（$t = 1,\\cdots,T-1$）的估计值，有\n\n    $$\n    \\operatorname{vec}(\\boldsymbol{\\Gamma}^{\\top}) = \\left(\\sum_{t=1}^{T-1}\\mathbf{Z}_t^{\\top}\\mathbf{Z}_t\\otimes\\boldsymbol{f}_{t+1}\\boldsymbol{f}_{t+1}^{\\top}\\right)^{-1}\\left(\\sum_{t=1}^{T-1}\\left[\\mathbf{Z}_t\\otimes\\boldsymbol{f}_{t+1}^{\\top}\\right]^{\\top}\\boldsymbol{r}_{t+1}\\right).\n    $$\n\n  其中，$\\otimes$ 表示克罗内克积。"
+  }
+ ]
+}

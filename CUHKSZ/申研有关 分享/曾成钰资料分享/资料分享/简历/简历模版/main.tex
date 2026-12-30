@@ -1,0 +1,325 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=1.4 cm,
+    bottom=1.4 cm,
+    left=1.4 cm,
+    right=1.4 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 0, 0}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={CV Template},
+    pdfauthor={Your Name},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{microtype}
+
+% Ensure that generated PDF is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0 cm + 0.00001 cm}{0 cm + 0.00001 cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    %====================%
+    %        HEADER      %
+    %====================%
+    \begin{header}
+        \fontsize{20 pt}{20 pt}\selectfont [Full Name]
+
+        \vspace{5 pt}
+        \normalsize
+
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c r}
+            \mbox{[Phone Number]} &
+            \mbox{\hrefWithoutArrow{[LinkedIn URL]}{[LinkedIn Display Text]}} &
+            \mbox{\hrefWithoutArrow{mailto:[Email Address]}{[Email Address]}} \\
+        \end{tabular*}
+    \end{header}
+
+    \vspace{5 pt - 1.0 cm}
+
+    %====================%
+    %      EDUCATION     %
+    %====================%
+    \section{EDUCATION AND AWARDS}
+    \vspace{-0.5ex}
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r}
+            \textbf{[University Name]} & \textbf{[Optional Test Score / GPA Highlight]} & \textbf{[City, Country]} \\
+            \textit{[Degree Name / Major]} & \textbf{[Major GPA / Cumulative GPA]} & \textit{[Start Date -- End Date]} \\
+        \end{tabular*}
+
+        \vspace{-1.5ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Coursework:} [Course 1], [Course 2], [Course 3], [Course 4], [Course 5], [Course 6], [Course 7], [etc.]
+            \item \textbf{Awards:} [Award 1], [Award 2], [Award 3], [etc.]
+        \end{itemize}
+    \end{onecolentry}
+
+    %====================%
+    %   TRADING / COMP   %
+    %====================%
+    \vspace{-2.0ex}
+    \section{LIVE QUANT TRADING \& COMPETITIONS}
+    \vspace{-0.5ex}
+
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Project / Strategy / Competition Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Your Role / Title]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Performance / Result:} [Describe outcome, return, ranking, award, impact, verification, etc.]
+            \item \textbf{Method / Model 1:} [Describe method, model, algorithm, or research contribution]
+            \item \textbf{Method / Model 2:} [Describe second contribution]
+            \item \textbf{Risk Controls / Implementation:} [Describe implementation, evaluation, or controls]
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{-2.5ex}
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Competition / Research Project Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Your Role / Team / Placement]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Core Idea / Factors:} [Describe strategy, factors, hypothesis, or framework]
+            \item \textbf{Modeling / Forecasting:} [Describe modeling pipeline or methodology]
+            \item \textbf{Implementation / Results:} [Describe backtest, implementation, final metric, or ranking]
+            \vspace{-1.0ex}
+        \end{itemize}
+    \end{onecolentry}
+
+    %====================%
+    %   WORK EXPERIENCE  %
+    %====================%
+    \section{WORK EXPERIENCE}
+    \vspace{-0.5ex}
+
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Company / Institution Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Job Title / Internship Title]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Responsibility / Project 1:} [Describe what you built, analyzed, researched, or implemented]
+            \item \textbf{Responsibility / Project 2:} [Describe second major contribution]
+            \item \textbf{Responsibility / Project 3:} [Describe third major contribution]
+            \item \textbf{Impact / Evaluation:} [Describe measurable result, improvement, insight, or business/research impact]
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{-2.0ex}
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Company / Institution Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Job Title / Internship Title]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Responsibility / Project 1:} [Describe major task or contribution]
+            \item \textbf{Responsibility / Project 2:} [Describe major task or contribution]
+            \item \textbf{Responsibility / Project 3:} [Describe major task or contribution]
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{-2.0ex}
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.5pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Company / Institution Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Job Title / Internship Title]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Responsibility / Project 1:} [Describe major task or contribution]
+            \item \textbf{Responsibility / Project 2:} [Describe major task or contribution]
+        \end{itemize}
+    \end{onecolentry}
+
+    %====================%
+    % LEADERSHIP / ACT.  %
+    %====================%
+    \vspace{-2.0ex}
+    \section{LEADERSHIP AND ACTIVITIES}
+    \vspace{-0.5ex}
+
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Organization / Club / Association Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Role / Position]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Leadership / Event Work:} [Describe organizing, planning, mentoring, outreach, etc.]
+            \item \textbf{Research / Activity Contribution:} [Describe project, activity, competition, or execution]
+            \item \textbf{Team Collaboration:} [Describe collaboration, review, training, or coordination work]
+        \end{itemize}
+        \vspace{-2.0ex}
+    \end{onecolentry}
+
+    \begin{onecolentry}
+        \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+            {%
+              \fontsize{11.0pt}{13.8pt}\selectfont\bfseries
+              \textls[15]{[Office / Program / Activity Name]}%
+            } & \textbf{[City, Country]} \\
+            \textit{[Role / Position]} & \textit{[Start Date -- End Date]}
+        \end{tabular*}
+        \vspace{-1.8ex}
+        \begin{itemize}[leftmargin=1.2em]
+            \item \textbf{Initiative / Planning:} [Describe what you designed, organized, or improved]
+            \item \textbf{Engagement / Communication:} [Describe how you supported or engaged participants]
+            \item \textbf{Feedback / Coordination:} [Describe communication, collection of feedback, or coordination with staff]
+            \vspace{-1.0ex}
+        \end{itemize}
+        \vspace{-0.8ex}
+    \end{onecolentry}
+
+    %====================%
+    %       SKILLS       %
+    %====================%
+    \section{SKILLS AND INTERESTS}
+    \vspace{-0.8ex}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{Languages:} [Language 1 (Level)]; [Language 2 (Level)]; [Language 3 (Level)]
+            \vspace{-0.5ex}
+            \item \textbf{Skills:} [Programming Language / Tool 1], [Tool 2], [Tool 3], [Tool 4], [Tool 5], [etc.]
+            \vspace{-0.5ex}
+            \item \textbf{Interests:} [Interest 1], [Interest 2], [Interest 3], [Interest 4]
+        \end{highlights}
+    \end{onecolentry}
+
+\end{document}

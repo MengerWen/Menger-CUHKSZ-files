@@ -1,0 +1,36 @@
+{
+ "pages": [
+  {
+   "page": 8,
+   "md": "## 3. 示例"
+  },
+  {
+   "page": 9,
+   "md": "### 了解你的假设\n\n表：不同的资产配置方法\n\n| 方法 | 目标函数 | 最优解 | 与均值－方差优化等价的条件 |\n| --- | --- | --- | --- |\n| 最小方差 | $\\min_{\\boldsymbol{w}}\\boldsymbol{w}^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}$ | $\\boldsymbol{w}\\propto\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{1}$ | 所有资产的 $\\mu$ 相同 |\n| 最大分散化 | $\\max_{\\boldsymbol{w}}\\frac{\\boldsymbol{w}^{\\top}\\boldsymbol{\\sigma}}{\\sqrt{\\boldsymbol{w}^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}}}$ | $\\boldsymbol{w}\\propto\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\sigma}$ | 所有资产的 $\\mu/\\sigma$ 相同 |\n| 风险平价 | $\\min_{\\boldsymbol{w}}\\sum_{i=1}^{N}\\left[w_i-\\frac{\\sigma_p^2}{(\\boldsymbol{\\Sigma}\\boldsymbol{w})_iN}\\right]^2$ | $\\boldsymbol{w}=\\frac{\\sigma_i^{-1}}{\\sum_j\\sigma_j^{-1}}$ | 所有资产的 $\\mu/\\sigma$ 相同，且资产两两之间的相关系数相同 |\n| 等权重 | 不适用 | $\\boldsymbol{w}=[1/N,\\cdots,1/N]^{\\top}$ | 所有资产完全相同 |"
+  },
+  {
+   "page": 10,
+   "md": "[[FIG:189,200,810,870|不同条件下各资产配置方法的权重与夏普比率]]"
+  },
+  {
+   "page": 11,
+   "md": "### 不要为了使用模型而使用模型\n\n```\n样本平均收益率（前半段）：\nJNJ     0.000494\nMSFT    0.000615\nPG      0.000350\ndtype: float64\n\n样本协方差矩阵（前半段）：\n           JNJ      MSFT        PG\nJNJ   0.000078  0.000055  0.000043\nMSFT  0.000055  0.000213  0.000054\nPG    0.000043  0.000054  0.000081\n\n收缩后的平均收益率（前半段）：\nJNJ     0.000494\nMSFT    0.000608\nPG      0.000356\ndtype: float64\n\n收缩后的协方差矩阵（前半段）：\n[[7.86720197e-05 5.44053137e-05 4.23725441e-05]\n [5.44053137e-05 2.11419529e-04 5.27667339e-05]\n [4.23725441e-05 5.27667339e-05 8.16363044e-05]]\n```"
+  },
+  {
+   "page": 12,
+   "md": "```\n优化组合的夏普比率（后半段）：0.7713938702719053\n等权重组合的夏普比率（后半段）：0.9702653499458177\n采用收缩估计的组合的夏普比率（后半段）：0.7767250839759571\n```\n\n[[FIG:190,267,808,925|后半段累计收益率对比]]"
+  },
+  {
+   "page": 13,
+   "md": "### 短期内噪声压过信号\n\n[[FIG:143,196,856,872|约100周的模拟累计收益率序列]]"
+  },
+  {
+   "page": 14,
+   "md": "[[FIG:143,196,857,872|约1000周的模拟累计收益率序列]]"
+  },
+  {
+   "page": 15,
+   "md": "[[FIG:143,196,856,872|错误率与总周数的关系]]"
+  }
+ ]
+}

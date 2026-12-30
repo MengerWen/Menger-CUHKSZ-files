@@ -1,0 +1,28 @@
+{
+ "pages": [
+  {
+   "page": 6,
+   "md": "## 2. 从闭式贝叶斯推断到贝叶斯计算"
+  },
+  {
+   "page": 7,
+   "md": "### 为什么贝叶斯计算对投资组合建模很重要\n\n- 在前几讲中，我们用贝叶斯思想将先验信息与观测数据结合起来。\n- 在简单情形下，可以通过解析推导得到后验分布。\n- Black–Litterman 模型就是一个很好的例子。在高斯假设下，后验预期收益率有闭式表达式。\n- 然而，在更贴近现实的金融模型中，后验分布往往过于复杂，难以用闭式表达式求得。\n- 于是，问题就变成了一个计算问题：\n\n<span style=\"display:inline-block;width:100%;text-align:center;border:1px solid\">***当我们无法显式计算后验分布时，如何进行贝叶斯推断？***</span>"
+  },
+  {
+   "page": 8,
+   "md": "- 在 Black–Litterman 模型中，共轭性和高斯结构使后验分布易于处理。\n- 但贝叶斯投资组合建模的许多扩展会失去这一便利：\n  - 非线性似然\n  - 层次先验\n  - 潜在因子结构\n  - 状态转换模型\n  - 有大量候选预测变量时的变量选择。\n- 在这些情形中，后验分布在概念上仍然存在，但可能难以用解析方法对其积分、概括其特征，甚至将其归一化。\n- MCMC 通过从后验分布中抽样，让我们能够间接处理后验分布。"
+  },
+  {
+   "page": 9,
+   "md": "### 贝叶斯推断\n\n- 在贝叶斯统计中，我们根据观测数据 $X$ 更新对参数 $\\boldsymbol{\\theta}$ 的信念。\n- 这一更新过程由**贝叶斯定理**形式化表示：\n\n  $$\n  p(\\boldsymbol{\\theta}\\mid X)=\\frac{p(X\\mid\\boldsymbol{\\theta})p(\\boldsymbol{\\theta})}{p(X)}.\n  $$\n\n- 其中：\n  - $p(\\boldsymbol{\\theta})$ 是**先验**分布。\n  - $p(X\\mid\\boldsymbol{\\theta})$ 是**似然**。\n  - $p(X)$ 是**边际似然**或**证据**。\n  - $p(\\boldsymbol{\\theta}\\mid X)$ 是**后验**分布。"
+  },
+  {
+   "page": 10,
+   "md": "- 贝叶斯推断的目标是了解后验分布 $p(\\boldsymbol{\\theta}\\mid X)$。\n- 边际似然\n\n  $$\n  p(X)=\\int p(X\\mid\\boldsymbol{\\theta})p(\\boldsymbol{\\theta})\\,d\\boldsymbol{\\theta},\n  $$\n\n  往往难以直接计算。\n- 借助 MCMC，我们**无需**显式计算 $p(X)$ 就能近似后验分布。\n\n  $$\n  p(\\boldsymbol{\\theta}\\mid X)\\propto p(X\\mid\\boldsymbol{\\theta})p(\\boldsymbol{\\theta}).\n  $$\n\n- 这一正比关系是许多 MCMC 算法的出发点。"
+  },
+  {
+   "page": 11,
+   "md": "### 使用 MCMC 进行贝叶斯推断\n\n- 我们把参数 $\\boldsymbol{\\theta}$ 的取值视为随机过程的**状态**。\n- 然后构造一条马尔可夫链 $\\{\\boldsymbol{\\theta}^{(t)}\\}_{t=0}^{\\infty}$，其中每个新状态仅依赖于当前状态。\n- 设计的主要目标是让这条链的平稳分布等于后验分布 $p(\\boldsymbol{\\theta}\\mid X)$。\n- 一旦这条链近似达到平稳状态，就可以用它生成的样本估计后验均值、方差、区间及其他感兴趣的量。\n\n<span style=\"display:inline-block;border:1px solid\">**当无法直接计算后验分布时，MCMC 使贝叶斯推断成为可能。**</span>"
+  }
+ ]
+}

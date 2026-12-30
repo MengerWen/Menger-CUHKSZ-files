@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 6,
+   "md": "## 2. 低输入配置方法"
+  },
+  {
+   "page": 7,
+   "md": "### 为什么要减少对输入的依赖？\n\n- 在有无风险资产的均值－方差框架下，最优风险资产配置满足\n  $$\n  \\boldsymbol{w}^{\\star} \\propto \\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\mu}^{e},\n  $$\n  其中 $\\boldsymbol{\\mu}^{e} = \\boldsymbol{\\mu} - R_f\\mathbf{1}$ 表示预期超额收益率。\n- 这使均值－方差有效（MVE）组合成为自然的理论基准，因为它同时使用预期收益率和协方差矩阵。\n- 然而在实践中，预期收益率比协方差难估计得多。即使 $\\boldsymbol{\\mu}^{e}$ 的误差很小，也可能被优化过程放大，导致权重不稳定或出现极端值。\n- 一种自然的应对方式是**减少对输入的依赖**：\n  - 用更强的结构性假设替代这些输入，\n  - 或采用只依赖更稳定的风险输入的规则。\n- 等权重、最小方差和最大分散化都可以从这个角度理解。"
+  },
+  {
+   "page": 8,
+   "md": "- 当存在无风险资产时，最优风险资产组合的方向为\n  $$\n  \\boldsymbol{w}^{\\star} \\propto \\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\mu}^{e}.\n  $$\n- 将风险资产权重归一化，使其总和为 1，就得到切点组合：\n  $$\n  \\boldsymbol{w}_{\\mathrm{tan}} = \\frac{\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\mu}^{e}}{\\mathbf{1}^{\\top}\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\mu}^{e}}.\n  $$\n- 这个组合作为全输入基准，使用全部输入：\n  - 预期超额收益率，\n  - 由 $\\boldsymbol{\\Sigma}$ 表示的波动率和相关性。\n- 如果能够准确掌握这些输入，MVE 方法会很有吸引力。\n- 但一旦预期收益率估计含有噪声，使用全部信息这一特点就会成为组合不稳健的根源。"
+  },
+  {
+   "page": 9,
+   "md": "### 等权重：最极端的低输入规则\n\n- 等权重组合分配的权重为\n  $$\n  w_i = \\frac{1}{N}, \\qquad i = 1,\\ldots,N.\n  $$\n- 它不使用预期收益率、波动率或相关性。\n- 从这个意义上说，它是最极端的低输入配置规则：\n  - 简单，\n  - 透明，\n  - 易于实施，\n  - 并且常被用作重要基准。\n- 它的稳健性来自有意忽略这些信息。\n- 取舍也同样清楚：\n  - 它不按风险区分资产，\n  - 也不利用相关性结构的差异。"
+  },
+  {
+   "page": 10,
+   "md": "### 最小方差\n\n- 全局最小方差组合求解以下问题：\n  $$\n  \\min_{\\boldsymbol{w}}\\, \\boldsymbol{w}^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}, \\qquad \\mathbf{1}^{\\top}\\boldsymbol{w} = 1.\n  $$\n- 在没有卖空约束时，解为\n  $$\n  \\boldsymbol{w}_{\\mathrm{GMV}} = \\frac{\\boldsymbol{\\Sigma}^{-1}\\mathbf{1}}{\\mathbf{1}^{\\top}\\boldsymbol{\\Sigma}^{-1}\\mathbf{1}}.\n  $$\n- 与 MVE 不同，最小方差法完全不使用预期收益率。\n- 因此，当难以可靠地预测收益率时，它是一种自然的稳健替代方法。\n- 它也可以看作 MVE 的一种特例：\n  $$\n  \\boldsymbol{\\mu}^{e} = c\\mathbf{1} \\qquad \\Longrightarrow \\qquad \\boldsymbol{w}^{\\star} \\propto \\boldsymbol{\\Sigma}^{-1}\\mathbf{1}.\n  $$"
+  },
+  {
+   "page": 11,
+   "md": "### 最大分散化\n\n- 设 $\\boldsymbol{\\sigma} = (\\sigma_1,\\ldots,\\sigma_N)^{\\top}$ 表示资产波动率向量。\n- 分散化比率定义为\n  $$\n  \\mathrm{DR}(\\boldsymbol{w}) = \\frac{\\boldsymbol{w}^{\\top}\\boldsymbol{\\sigma}}{\\sqrt{\\boldsymbol{w}^{\\top}\\boldsymbol{\\Sigma}\\boldsymbol{w}}}.\n  $$\n- 最大分散化法选择使该比率最大的权重：\n  $$\n  \\max_{\\boldsymbol{w}}\\, \\mathrm{DR}(\\boldsymbol{w}), \\qquad \\mathbf{1}^{\\top}\\boldsymbol{w} = 1.\n  $$\n- 该方法利用波动率和相关性结构，无需直接估计预期收益率。\n- 最优方向与 $\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\sigma}$ 成比例。"
+  },
+  {
+   "page": 12,
+   "md": "- 最大分散化也可以解释为 MVE 的一种特例。\n- 假设所有资产的夏普比率相同：\n  $$\n  \\mu_i^{e} = k\\sigma_i, \\qquad i = 1,\\ldots,N,\n  $$\n  等价地，\n  $$\n  \\boldsymbol{\\mu}^{e} = k\\boldsymbol{\\sigma}.\n  $$\n- 此时 MVE 的方向变为\n  $$\n  \\boldsymbol{w}^{\\star} \\propto \\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\mu}^{e} = k\\boldsymbol{\\Sigma}^{-1}\\boldsymbol{\\sigma}.\n  $$\n- 因此，当所有资产具有相同的夏普比率时，最大分散化可以看作对 MVE 的一种结构性简化。\n- 核心思路是用更强的结构性假设，替代逐项直接估计预期收益率。"
+  },
+  {
+   "page": 13,
+   "md": "### 低输入配置方法是对 MVE 的简化\n\n| **方法** | **可理解为对 MVE 做了哪种简化？** |\n| --- | --- |\n| 等权重 | 假设预期收益率、波动率和相关性结构都大体同质。 |\n| 最小方差 | 假设所有资产的预期超额收益率相同。 |\n| 最大分散化 | 假设所有资产的夏普比率相同。 |\n\n<span style=\"border:1px solid;display:inline-block;padding:0.3em 0.6em\">**这些方法并非彼此无关的经验法则。它们的主要区别在于使用了多少信息，以及用哪些结构性假设替代对收益率的直接估计。**</span>"
+  },
+  {
+   "page": 14,
+   "md": "| **方法** | **是否使用 $\\boldsymbol{\\mu}^{e}$？** | **是否使用 $\\boldsymbol{\\Sigma}$？** | **说明** |\n| --- | --- | --- | --- |\n| 等权重 | 否 | 否 | 稳健性最高，使用的信息最少 |\n| 最小方差 | 否 | 是 | 基于风险的配置 |\n| 最大分散化 | 否 | 是 | 基于风险的配置 |\n| MVE | 是 | 是 | 全输入基准，但对估计误差最敏感 |"
+  },
+  {
+   "page": 15,
+   "md": "### 五只股票示例：协方差结构\n\n- 为说明这些方法，我们使用五只股票的周收益率。\n- 估计窗口内的协方差矩阵估计值为：\n\n  | **股票** | **C** | **GOOG** | **MSFT** | **PG** | **TSLA** |\n  | --- | --- | --- | --- | --- | --- |\n  | C | 0.001831 | 0.000551 | 0.000377 | 0.000258 | 0.000961 |\n  | GOOG | | 0.001921 | 0.001176 | 0.000309 | 0.001539 |\n  | MSFT | | | 0.001395 | 0.000411 | 0.001581 |\n  | PG | | | | 0.000696 | 0.000468 |\n  | TSLA | | | | | 0.008016 |\n\n- TSLA 的方差远高于其他股票，PG 的方差最低。\n- GOOG 与 MSFT 的相关性较高（$\\mathrm{Corr} = 0.72$），PG 与其他股票的相关性较低。"
+  },
+  {
+   "page": 16,
+   "md": "### 五只股票示例：组合权重\n\n[[FIG:165,176,834,891|不同配置方法下的组合权重]]"
+  },
+  {
+   "page": 17,
+   "md": "- 按照等权重的构造规则，每只股票分配 20% 的权重。\n- 最小方差法为波动率低、协方差较低的股票分配更多权重。在这个样本中，它完全排除了 TSLA。\n- 最大分散化并非只追求最低的组合波动率。它还重视相关性结构带来的分散化收益。\n- MVE 对预期收益率的估计值反应强烈。\n- 这四种方法之间的差异来自它们使用的信息量和施加的结构性假设不同，而非它们所解决的问题彼此无关。"
+  }
+ ]
+}

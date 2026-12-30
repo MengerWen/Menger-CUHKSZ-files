@@ -1,0 +1,52 @@
+{
+ "pages": [
+  {
+   "page": 18,
+   "md": "## 4. 条件波动率模型"
+  },
+  {
+   "page": 19,
+   "md": "### 条件均值－方差框架\n\n- 设 $\\mathcal{F}_{t-1}$ 表示在 $t-1$ 时点可获得的信息集。\n- 对于收益率 $R_t$，写作\n\n  $$\n  R_t = \\mu_{t\\mid t-1} + \\varepsilon_t,\n  $$\n\n  其中\n\n  $$\n  \\mu_{t\\mid t-1} = \\mathbb{E}[R_t \\mid \\mathcal{F}_{t-1}].\n  $$\n\n- 条件方差为\n\n  $$\n  \\sigma^2_{t\\mid t-1} = \\operatorname{Var}(R_t \\mid \\mathcal{F}_{t-1}).\n  $$\n\n  为简化记号，记作\n\n  $$\n  \\sigma_t^2 \\equiv \\sigma^2_{t\\mid t-1}.\n  $$\n\n- 动态风险建模关注的是，随着新信息到来，$\\sigma_t^2$ 如何随时间演变。"
+  },
+  {
+   "page": 20,
+   "md": "- 从实证上看，原始日收益率往往表现出较弱的线性自相关。\n- 这使得简单的时间序列模型难以预测短期收益率的*方向*。\n- 相比之下，收益率的*幅度*往往表现出很强的持续性：\n  - 收益率的平方存在自相关，\n  - 收益率的绝对值存在自相关，\n  - 波动率往往在时间上呈现聚集现象。\n- 因此，即使 $\\mathbb{E}[R_t \\mid \\mathcal{F}_{t-1}]$ 难以预测，条件方差 $\\operatorname{Var}(R_t \\mid \\mathcal{F}_{t-1})$ 仍可能可以预测。\n- 这是建立条件波动率模型的主要动机。"
+  },
+  {
+   "page": 21,
+   "md": "- 一种常见的做法是先将收益率的创新项分解为\n\n  $$\n  \\varepsilon_t = \\sigma_t z_t,\n  $$\n\n  其中 $\\mathbb{E}[z_t \\mid \\mathcal{F}_{t-1}] = 0$，且 $\\mathbb{E}[z_t^2 \\mid \\mathcal{F}_{t-1}] = 1$。\n- 在这种表示下，条件波动率 $\\sigma_t$ 由过去的信息决定，而标准化冲击 $z_t$ 尚未实现。\n- 条件方差可以用创新项来表示：\n\n  $$\n  \\begin{aligned}\n  \\sigma_t^2 &= \\operatorname{Var}(R_t \\mid \\mathcal{F}_{t-1}) \\\\\n  &= \\mathbb{E}[(R_t - \\mu_{t\\mid t-1})^2 \\mid \\mathcal{F}_{t-1}] \\\\\n  &= \\mathbb{E}[\\varepsilon_t^2 \\mid \\mathcal{F}_{t-1}] = \\operatorname{Var}(\\varepsilon_t \\mid \\mathcal{F}_{t-1}).\n  \\end{aligned}\n  $$\n\n- 我们通常为条件方差设定一条动态演变规律，它自然地与创新项的平方相联系。"
+  },
+  {
+   "page": 22,
+   "md": "### EWMA：一种简单的递归波动率模型\n\n- 一种广泛使用的波动率预测方法是指数加权移动平均（EWMA）：\n\n  $$\n  \\sigma_t^2 = \\lambda\\sigma_{t-1}^2 + (1-\\lambda)\\varepsilon_{t-1}^2, \\qquad 0 < \\lambda < 1.\n  $$\n\n- 预测值是以下两项的加权平均：\n  - 上一期的方差预测值，\n  - 最近一期创新项的平方。\n- 当创新项的平方大于上一期的方差预测值时，更新后的预测值会上升。\n- 衰减参数控制模型遗忘较早信息的速度。"
+  },
+  {
+   "page": 23,
+   "md": "- 当历史无限长且初始化项趋于零时，反复代入可得\n\n  $$\n  \\sigma_t^2 = (1-\\lambda)\\sum_{j=1}^{\\infty}\\lambda^{j-1}\\varepsilon_{t-j}^2.\n  $$\n\n- 因此，方差预测值是过去无限多期冲击平方的加权平均。\n- 权重按等比递减：\n\n  $$\n  (1-\\lambda), \\qquad (1-\\lambda)\\lambda, \\qquad (1-\\lambda)\\lambda^2, \\qquad \\ldots\n  $$\n\n- 越近期的观测值权重越大，越久远的观测值权重按指数衰减。\n- 这种结构使模型无需使用固定的滚动窗口，就能对波动状况的变化作出反应。"
+  },
+  {
+   "page": 24,
+   "md": "- **模型能较好刻画的特征：**\n  - 波动率聚集：大幅变动之后往往仍是大幅变动。\n  - 近期冲击比久远的冲击更重要。\n  - 模型简单，可递归更新，在实时风险系统中计算效率高。\n- **模型的局限：**\n  - **缺少长期基准：** 多步方差预测值维持在当前的一步预测值，无法向固定的长期水平回归。\n  - **灵活性有限：** 同一个参数既决定最近一期冲击平方的权重，也决定过去信息的衰减速度。\n- **直观理解：** EWMA 随着新冲击到来而更新风险估计，但未设定长期方差水平。ARCH/GARCH 可以引入这样的长期基准，并在适当的参数限制下使方差预测值呈现均值回归。"
+  },
+  {
+   "page": 25,
+   "md": "### ARCH(1)：恩格尔的基本模型\n\n- 自回归条件异方差模型 ARCH(1) 设定为\n\n  $$\n  \\varepsilon_t = \\sigma_t z_t,\n  $$\n\n  其中\n\n  $$\n  \\sigma_t^2 = \\alpha_0 + \\alpha_1\\varepsilon_{t-1}^2,\n  $$\n\n  且 $\\alpha_0 > 0$、$\\alpha_1 \\geq 0$。\n- 基本思想很简单：\n  - 昨天的大冲击会提高今天的波动率，\n  - 冲击的正负不影响波动率，\n  - 只有冲击的幅度会通过 $\\varepsilon_{t-1}^2$ 产生影响。\n- ARCH 将当前风险与过去已实现的冲击联系起来，使波动率随时间变化。"
+  },
+  {
+   "page": 26,
+   "md": "- 在下列表示下\n\n  $$\n  \\varepsilon_t = \\sigma_t z_t, \\qquad \\mathbb{E}[z_t \\mid \\mathcal{F}_{t-1}] = 0, \\qquad \\mathbb{E}[z_t^2 \\mid \\mathcal{F}_{t-1}] = 1,\n  $$\n\n  有\n\n  $$\n  \\mathbb{E}[\\varepsilon_t \\mid \\mathcal{F}_{t-1}] = 0.\n  $$\n\n- 条件方差为\n\n  $$\n  \\operatorname{Var}(\\varepsilon_t \\mid \\mathcal{F}_{t-1}) = \\mathbb{E}[\\varepsilon_t^2 \\mid \\mathcal{F}_{t-1}] = \\sigma_t^2 = \\alpha_0 + \\alpha_1\\varepsilon_{t-1}^2.\n  $$\n\n- 因此，尽管创新项的条件均值为零，它的条件方差仍随时间变化。这就是条件异方差的本质。"
+  },
+  {
+   "page": 27,
+   "md": "- 对下式取期望\n\n  $$\n  \\sigma_t^2 = \\alpha_0 + \\alpha_1\\varepsilon_{t-1}^2,\n  $$\n\n  并利用\n\n  $$\n  \\mathbb{E}[\\varepsilon_t^2] = \\mathbb{E}[\\sigma_t^2],\n  $$\n\n  可得\n\n  $$\n  \\mathbb{E}[\\varepsilon_t^2] = \\alpha_0 + \\alpha_1\\mathbb{E}[\\varepsilon_{t-1}^2].\n  $$\n\n- 在协方差平稳的条件下，\n\n  $$\n  \\operatorname{Var}(\\varepsilon_t) = \\mathbb{E}[\\varepsilon_t^2] = \\frac{\\alpha_0}{1-\\alpha_1}, \\qquad \\text{前提是 } \\alpha_1 < 1.\n  $$\n\n- **要点：** 这个有限的无条件方差提供了一个*长期方差基准*。与 EWMA 相比，平稳的 ARCH 模型给出的方差预测值会向这一水平回归。\n- 同时，ARCH 的创新项不存在序列相关：\n\n  $$\n  \\operatorname{Cov}(\\varepsilon_t, \\varepsilon_{t-j}) = 0 \\qquad \\text{对所有 } j \\geq 1.\n  $$"
+  },
+  {
+   "page": 28,
+   "md": "### ARCH(p)：推广与局限\n\n- ARCH(p) 模型将 ARCH(1) 推广为\n\n  $$\n  \\sigma_t^2 = \\alpha_0 + \\alpha_1\\varepsilon_{t-1}^2 + \\alpha_2\\varepsilon_{t-2}^2 + \\cdots + \\alpha_p\\varepsilon_{t-p}^2,\n  $$\n\n  其中\n\n  $$\n  \\alpha_0 > 0, \\qquad \\alpha_i \\geq 0 \\quad \\text{对 } i = 1,\\ldots,p.\n  $$\n\n- 这样，波动率就可以取决于过去多个时期的冲击平方。\n- 不过，要刻画波动率的持续性，可能需要在 ARCH 模型中纳入很多滞后项。\n- 这会增加参数数量，使模型不够简洁。\n- 这促使人们提出广义 ARCH 模型，即 GARCH。"
+  },
+  {
+   "page": 29,
+   "md": "### GARCH(1,1)：一种简洁的基准模型\n\n- GARCH(1,1) 模型设定为\n\n  $$\n  \\varepsilon_t = \\sigma_t z_t,\n  $$\n\n  且\n\n  $$\n  \\sigma_t^2 = \\alpha_0 + \\alpha_1\\varepsilon_{t-1}^2 + \\beta_1\\sigma_{t-1}^2,\n  $$\n\n  其中\n\n  $$\n  \\alpha_0 > 0, \\qquad \\alpha_1 \\geq 0, \\qquad \\beta_1 \\geq 0.\n  $$\n\n- 各项的含义：\n  - 创新项的平方反映新冲击的影响，\n  - 滞后方差项将过去的波动状况延续到本期。\n- GARCH(1,1) 通常足以刻画金融波动率随时间变化的主要特征。"
+  }
+ ]
+}

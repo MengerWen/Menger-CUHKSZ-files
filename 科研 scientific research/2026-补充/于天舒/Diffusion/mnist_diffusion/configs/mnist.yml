@@ -1,0 +1,49 @@
+model:
+  device: cuda:0
+  diffusion: vp
+
+  # model: unet
+  # network:
+  #   hidden_dim: 128
+  #   input_channels: 1
+  #   output_classes: 1
+  #   n_class: 10
+  #   num_diffusion_timesteps: 1000
+  #   bilinear: false
+
+  model: karas
+  network:
+    image_size: 28
+    dim: 256
+    dim_max: 512
+    num_downsamples: 2
+    fourier_dim: 8
+    attn_dim_head: 32
+    num_classes: 10
+    channels: 1
+
+  sampling:
+    method: ddpm
+
+train:
+  seed: 42
+  train_batch_size: 128
+  val_batch_size: 256
+  num_epoches: 100
+  val_freq: 2
+  max_grad_norm: 10.0
+  grad_clip_norm_type: 2.0
+  anneal_power: 2.0
+  optimizer:
+    lr: 1.e-3
+    weight_decay: 0
+    beta1: 0.95
+    beta2: 0.999
+  scheduler:
+    factor: 0.6
+    patience: 10
+
+dataset:
+  path: data
+  mean: 0.1307
+  std: 0.3081

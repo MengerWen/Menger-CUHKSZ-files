@@ -1,0 +1,36 @@
+{
+ "pages": [
+  {
+   "page": 50,
+   "md": "## 7. 含经济目标的主成分分析与 IPCA"
+  },
+  {
+   "page": 51,
+   "md": "### 共同思路\n\n- 传统主成分分析（PCA）仅从收益率的共同波动中提取潜在因子。\n- 接下来一个自然的问题是，具有经济信息的公司特征能否帮助指导潜在因子的估计。\n- 含经济目标的 PCA 与 IPCA 都沿着这个方向展开。\n- 两者的共同思路是利用与公司特征有关的信息来约束潜在因子的结构，通常借助管理型投资组合来实现。"
+  },
+  {
+   "page": 52,
+   "md": "### 含经济目标的 PCA\n\n- Bryzgalova 等（2023）提出了一个通用的 PCA 框架，使研究者能够在因子提取中纳入经济目标。\n- 假设我们构建 $L$ 个按特征排序的投资组合。令 $\\mathbf{W}^{XS}$ 表示 $N \\times L$ 的投资组合权重矩阵，并将相应的投资组合收益率定义为\n\n  $$\n  \\mathbf{R}^{XS}=\\mathbf{R}\\mathbf{W}^{XS},\n  $$\n\n  其中 $\\mathbf{R}^{XS}$ 是一个 $T \\times L$ 矩阵。\n- 由于每个管理型投资组合都是股票的线性组合，其因子暴露也是个股因子暴露按相同权重得到的线性组合：\n\n  $$\n  \\boldsymbol{\\Lambda}^{XS}=(\\mathbf{W}^{XS})^\\top\\boldsymbol{\\Lambda}.\n  $$"
+  },
+  {
+   "page": 53,
+   "md": "- 这里的思路是估计潜在因子，使其同时拟合个股收益率和按特征构建的管理型投资组合收益率。\n- 由此得到以下目标函数：\n\n  $$\n  \\min_{\\boldsymbol{\\Lambda},\\mathbf{F}}\\frac{1}{NT}\\sum_{n=1}^{N}\\sum_{t=1}^{T}\\left(R_{t,n}-\\mathbf{F}_t^\\top\\boldsymbol{\\Lambda}_n\\right)^2+\\frac{\\gamma}{LT}\\sum_{l=1}^{L}\\sum_{t=1}^{T}\\left(R_{t,l}^{XS}-\\mathbf{F}_t^\\top\\boldsymbol{\\Lambda}_l^{XS}\\right)^2.\n  $$\n- 第一项是通常的 PCA 重构误差。第二项要求潜在因子也能解释基于公司特征构建的管理型投资组合的收益率。\n- 参数 $\\gamma$ 控制这些经济目标对因子提取的影响程度。"
+  },
+  {
+   "page": 54,
+   "md": "- 第二项可以写成如下矩阵形式：\n\n  $$\n  \\frac{\\gamma}{LT}\\left\\|\\mathbf{R}\\mathbf{W}^{XS}-\\mathbf{F}\\boldsymbol{\\Lambda}^\\top\\mathbf{W}^{XS}\\right\\|_F^2.\n  $$\n- 如果这 $L$ 个管理型投资组合包含冗余信息，可以用以下投影矩阵概括它们所张成的空间：\n\n  $$\n  \\mathbf{P}=\\mathbf{W}^{XS}\\left((\\mathbf{W}^{XS})^\\top\\mathbf{W}^{XS}\\right)^{-1}(\\mathbf{W}^{XS})^\\top.\n  $$\n- 此时，经济目标项变为\n\n  $$\n  \\frac{\\gamma}{LT}\\left\\|\\mathbf{R}\\mathbf{P}-\\mathbf{F}\\boldsymbol{\\Lambda}^\\top\\mathbf{P}\\right\\|_F^2.\n  $$\n- 因此，相比传统 PCA，这一估计问题更侧重于拟合收益率中与按特征构建的管理型投资组合方向一致的部分。"
+  },
+  {
+   "page": 55,
+   "md": "### IPCA 条件因子模型\n\n- IPCA（Kelly、Pruitt 和 Su，2019）采用了另一种做法，使各期的因子载荷取决于当期的公司特征。\n- 收益率模型为 $\\boldsymbol{R}_{t+1}=\\boldsymbol{\\Lambda}_t\\boldsymbol{f}_{t+1}+\\boldsymbol{e}_{t+1}$，其中条件因子载荷设定为\n\n  $$\n  \\underbrace{\\boldsymbol{\\Lambda}_t}_{N\\times K}=\\underbrace{\\mathbf{Z}_t}_{N\\times L}\\underbrace{\\boldsymbol{\\Gamma}}_{L\\times K},\n  $$\n\n  其中 $\\mathbf{Z}_t$ 是 $t$ 时点的 $N \\times L$ 公司特征矩阵。\n- 将其代入因子模型可得\n\n  $$\n  \\boldsymbol{R}_{t+1}=\\mathbf{Z}_t\\boldsymbol{\\Gamma}\\boldsymbol{f}_{t+1}+\\boldsymbol{e}_{t+1}.\n  $$\n- 相应的估计问题为\n\n  $$\n  \\min_{\\boldsymbol{\\Gamma},\\mathbf{F}}\\sum_{t=1}^{T-1}\\left(\\boldsymbol{R}_{t+1}-\\mathbf{Z}_t\\boldsymbol{\\Gamma}\\boldsymbol{f}_{t+1}\\right)^\\top\\left(\\boldsymbol{R}_{t+1}-\\mathbf{Z}_t\\boldsymbol{\\Gamma}\\boldsymbol{f}_{t+1}\\right).\n  $$"
+  },
+  {
+   "page": 56,
+   "md": "- IPCA 也可以从管理型投资组合的角度来解释。\n- 大致来说，对每个特征，都可以在每一期构造一个按该特征管理的投资组合收益率。\n- 将这些管理型投资组合的收益率按时间叠放，就得到一个 $T \\times L$ 的特征相关收益率面板。\n- 随后，IPCA 从这个由特征驱动的收益率空间中提取少数几个潜在因子。\n\n<span style=\"display:inline-block;border:1px solid\">直观上，IPCA 因子近似于“由管理型投资组合组成的投资组合”，而因子载荷是条件性的，因为它们由随时间变化的特征 $\\mathbf{Z}_t$ 决定。</span>"
+  },
+  {
+   "page": 57,
+   "md": "### 共同点与区别\n\n| | **含经济目标的 PCA** | **IPCA** |\n| --- | --- | --- |\n| 特征如何纳入 | 通过在目标函数中用作经济目标的管理型投资组合纳入 | 通过因子载荷结构 $\\boldsymbol{\\Lambda}_t=\\mathbf{Z}_t\\boldsymbol{\\Gamma}$ 纳入 |\n| 因子模型的性质 | 本质上仍是静态潜在因子提取问题 | 明确采用条件因子模型 |\n| 管理型投资组合的作用 | 直接引导因子估计侧重于与特征相关的收益率空间 | 为提取出的因子提供直观解释 |\n\n- 共同点是，两者都利用公司特征来指导潜在因子的估计。\n- 关键区别在于，IPCA 采用条件因子模型，而含经济目标的 PCA 主要是在静态的 PCA 式框架内修改估计目标。"
+  }
+ ]
+}

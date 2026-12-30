@@ -1,0 +1,32 @@
+{
+ "pages": [
+  {
+   "page": 34,
+   "md": "## 5. 奇异值分解与 $N \\gg T$ 的情形"
+  },
+  {
+   "page": 35,
+   "md": "### 从协方差到奇异值分解\n\n- 在传统的主成分分析（PCA）中，我们计算样本协方差矩阵的特征值和特征向量。\n\n  $$\n  \\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}.\n  $$\n- 但这意味着，PCA 本质上是基于中心化收益率矩阵 $\\tilde{\\mathbf{R}}$ 本身的。\n- 我们可以直接通过奇异值分解（SVD）分析 $\\tilde{\\mathbf{R}}$，而无需先构造 $\\mathbf{S}$ 再将其对角化。\n- 这样可以得到 PCA 的一种等价表示，计算起来通常更方便。"
+  },
+  {
+   "page": 36,
+   "md": "- 中心化收益率矩阵 $\\tilde{\\mathbf{R}}$ 可以写成如下奇异值分解：\n\n  $$\n  \\tilde{\\mathbf{R}}=\\mathbf{U}\\mathbf{D}\\mathbf{V}^{\\top},\n  $$\n\n  其中：\n  - $\\mathbf{U}$ 是一个 $T\\times T$ 的正交矩阵，\n  - $\\mathbf{D}$ 是一个 $T\\times N$ 的对角矩阵，对角元素为奇异值，\n  - $\\mathbf{V}$ 是一个 $N\\times N$ 的正交矩阵。\n- 若 $\\tilde{\\mathbf{R}}$ 的秩为 $q\\leq\\min(T,N)$，则非零奇异值为\n\n  $$\n  d_1\\geq d_2\\geq\\cdots\\geq d_q>0.\n  $$\n- 这一分解通过 $\\mathbf{U}$ 揭示时域结构，同时通过 $\\mathbf{V}$ 揭示横截面结构。"
+  },
+  {
+   "page": 37,
+   "md": "### 特征值之间的联系\n\n- $\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}$ 的特征值：\n\n  $$\n  \\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}=\\mathbf{V}\\left(\\frac{\\mathbf{D}^{\\top}\\mathbf{D}}{T}\\right)\\mathbf{V}^{\\top}.\n  $$\n\n  因此，特征值为\n\n  $$\n  \\lambda_i=\\frac{d_i^2}{T}.\n  $$\n- $\\frac{1}{N}\\tilde{\\mathbf{R}}\\tilde{\\mathbf{R}}^{\\top}$ 的特征值：\n\n  $$\n  \\frac{1}{N}\\tilde{\\mathbf{R}}\\tilde{\\mathbf{R}}^{\\top}=\\mathbf{U}\\left(\\frac{\\mathbf{D}\\mathbf{D}^{\\top}}{N}\\right)\\mathbf{U}^{\\top}.\n  $$\n\n  因此，特征值为\n\n  $$\n  \\mu_i=\\frac{d_i^2}{N}.\n  $$\n- $d_i=\\sqrt{\\lambda_i T}=\\sqrt{\\mu_i N}$"
+  },
+  {
+   "page": 38,
+   "md": "### 特征向量之间的联系\n\n- 由 $\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}=\\mathbf{V}\\left(\\frac{\\mathbf{D}^{\\top}\\mathbf{D}}{T}\\right)\\mathbf{V}^{\\top}$ 容易看出，$\\mathbf{V}$ 的各列 $\\boldsymbol{v}_i$ 是 $\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}$ 的特征向量。\n- 类似地，由 $\\frac{1}{N}\\tilde{\\mathbf{R}}\\tilde{\\mathbf{R}}^{\\top}=\\mathbf{U}\\left(\\frac{\\mathbf{D}\\mathbf{D}^{\\top}}{N}\\right)\\mathbf{U}^{\\top}$ 容易看出，$\\mathbf{U}$ 的各列 $\\boldsymbol{u}_i$ 是 $\\frac{1}{N}\\tilde{\\mathbf{R}}\\tilde{\\mathbf{R}}^{\\top}$ 的特征向量。\n- 由于 $\\tilde{\\mathbf{R}}=\\mathbf{U}\\mathbf{D}\\mathbf{V}^{\\top}$ 且 $\\tilde{\\mathbf{R}}^{\\top}=\\mathbf{V}\\mathbf{D}^{\\top}\\mathbf{U}^{\\top}$，可得如下对称关系：\n\n  $$\n  \\tilde{\\mathbf{R}}\\boldsymbol{v}_i=d_i\\boldsymbol{u}_i,\\qquad \\tilde{\\mathbf{R}}^{\\top}\\boldsymbol{u}_i=d_i\\boldsymbol{v}_i.\n  $$\n\n  因此：\n\n  $$\n  \\boldsymbol{u}_i=\\frac{1}{d_i}\\tilde{\\mathbf{R}}\\boldsymbol{v}_i,\\qquad \\boldsymbol{v}_i=\\frac{1}{d_i}\\tilde{\\mathbf{R}}^{\\top}\\boldsymbol{u}_i.\n  $$"
+  },
+  {
+   "page": 39,
+   "md": "### 用奇异值分解做主成分分析\n\n- 右奇异向量 $\\boldsymbol{v}_1,\\cdots,\\boldsymbol{v}_K$ 是前 $K$ 个主成分的载荷方向。\n- 将它们组成矩阵\n\n  $$\n  \\mathbf{V}_K=\\begin{bmatrix}\\boldsymbol{v}_1&\\cdots&\\boldsymbol{v}_K\\end{bmatrix},\n  $$\n\n  则估计的因子矩阵为\n\n  $$\n  \\hat{\\mathbf{F}}_K=\\tilde{\\mathbf{R}}\\mathbf{V}_K=\\mathbf{U}_K\\mathbf{D}_K.\n  $$\n- 因此：\n  - PCA 因子载荷由右奇异向量给出。\n  - PCA 因子的实现值由投影后的数据给出，也可等价地由 $\\mathbf{U}_K\\mathbf{D}_K$ 给出。\n  - PCA 的特征值满足\n\n    $$\n    \\hat{\\lambda}_k=\\frac{d_k^2}{T}.\n    $$"
+  },
+  {
+   "page": 40,
+   "md": "### 为什么奇异值分解在 $N \\gg T$ 时有用\n\n- 在许多实证应用中，资产数量远大于样本长度，即 $N\\gg T$。\n- 在这种情况下，$N\\times N$ 的协方差矩阵\n\n  $$\n  \\mathbf{S}=\\frac{1}{T}\\tilde{\\mathbf{R}}^{\\top}\\tilde{\\mathbf{R}}\n  $$\n\n  的规模可能很大，而去均值后，它的秩至多为 $T-1$。\n- 因此，使用规模较小的矩阵\n\n  $$\n  \\frac{1}{N}\\tilde{\\mathbf{R}}\\tilde{\\mathbf{R}}^{\\top}\n  $$\n\n  或直接计算 $\\tilde{\\mathbf{R}}$ 的奇异值分解，通常效率更高。\n- 得到左奇异向量和奇异值后，可以用 $\\boldsymbol{v}_i=\\frac{1}{d_i}\\tilde{\\mathbf{R}}^{\\top}\\boldsymbol{u}_i$ 恢复右奇异向量和主成分载荷。"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "pages": [
+  {
+   "page": 12,
+   "md": "## 3. 市场隐含先验"
+  },
+  {
+   "page": 13,
+   "md": "### 以市场均衡为起点\n\n- Black–Litterman 模型的出发点很简单。在纳入主观观点之前，应以市场均衡为预期收益率的基准。\n- 在均衡资产定价中，市场组合发挥着核心作用。\n- 根据资本资产定价模型（CAPM），每项资产的预期超额收益率取决于该资产收益率与市场组合收益率之间的协方差。\n- 由此得到一个自然的基准收益率向量，与观测到的市值权重一致。"
+  },
+  {
+   "page": 14,
+   "md": "### 从 CAPM 推导均衡预期超额收益率\n\n- 用 $\\boldsymbol{w}_m$ 表示市场组合的权重向量。\n- 根据 CAPM，资产 $i$ 的预期超额收益率满足\n\n  $$\n  \\pi_i = \\beta_i(\\mathbb{E}[R_m] - R_f),\n  $$\n\n  其中\n\n  $$\n  \\beta_i = \\frac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}.\n  $$\n- 由于市场收益率为\n\n  $$\n  R_m = \\boldsymbol{w}_m^\\top\\boldsymbol{R},\n  $$\n\n  所以有\n\n  $$\n  \\operatorname{Cov}(R_i,R_m) = \\boldsymbol{e}_i^\\top\\boldsymbol{\\Sigma}\\boldsymbol{w}_m.\n  $$"
+  },
+  {
+   "page": 15,
+   "md": "- 将各项资产的 CAPM 均衡关系写成向量形式，得到\n\n  $$\n  \\boldsymbol{\\pi} = \\frac{\\mathbb{E}[R_m] - R_f}{\\operatorname{Var}(R_m)}\\boldsymbol{\\Sigma}\\boldsymbol{w}_m.\n  $$\n- 将市场风险厌恶系数定义为\n\n  $$\n  d = \\frac{\\mathbb{E}[R_m] - R_f}{\\operatorname{Var}(R_m)}.\n  $$\n- 于是，市场均衡隐含的超额收益率向量可写成\n\n  $$\n  \\boldsymbol{\\pi} = d\\boldsymbol{\\Sigma}\\boldsymbol{w}_m.\n  $$\n- 这就是 Black–Litterman 模型使用的市场隐含先验均值。"
+  },
+  {
+   "page": 16,
+   "md": "### 如何理解市场隐含先验\n\n- 公式\n\n  $$\n  \\boldsymbol{\\pi} = d\\boldsymbol{\\Sigma}\\boldsymbol{w}_m\n  $$\n\n  并不直接根据历史平均值预测预期收益率。\n- 它反推出一个预期超额收益率向量，使观测到的市场组合成为均衡配置。\n- 这一步通常称为**逆向优化**。\n- 得到的基准收益率向量与以下三项在模型中相互一致。\n  - 资产范围\n  - 协方差矩阵\n  - 观测到的市值权重"
+  },
+  {
+   "page": 17,
+   "md": "### 预期收益率的先验分布\n\n- Black–Litterman 模型并不把 $\\boldsymbol{\\pi}$ 视为确定已知的量。\n- 模型将预期超额收益率向量设为\n\n  $$\n  \\boldsymbol{\\mu}^e \\sim \\mathcal{N}(\\boldsymbol{\\pi}, \\tau\\boldsymbol{\\Sigma}).\n  $$\n- 其中各符号的含义如下。\n  - $\\boldsymbol{\\pi}$ 是市场隐含先验均值。\n  - $\\tau\\boldsymbol{\\Sigma}$ 是先验协方差矩阵。\n  - $\\tau$ 控制先验分布在 $\\boldsymbol{\\pi}$ 附近的集中程度。\n- 因此，模型以市场均衡为起点，同时也考虑到这一均衡基准存在不确定性。"
+  },
+  {
+   "page": 18,
+   "md": "- 标量 $\\tau$ 决定均衡先验的不确定程度。\n- $\\tau$ 越小，模型对市场隐含收益率向量 $\\boldsymbol{\\pi}$ 的信任程度就越高。\n- $\\tau$ 越大，先验分布就越分散，投资者观点对后验分布的影响也就越大。\n- 在实际应用中，通常根据实际情况选取 $\\tau$。\n- 从概念上讲，$\\tau$ 的作用很简单，它控制模型将预期收益率锚定在市场均衡水平上的程度。"
+  }
+ ]
+}
